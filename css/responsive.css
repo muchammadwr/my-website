@@ -117,8 +117,26 @@
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 20px;
+    padding-bottom: 36px; /* Menambah jarak antara item "Contact" dan garis pembatas bawah */
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-nav ul,
+  .footer-social ul {
+    gap: 8px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 56px; /* Mencegah teks bertabrakan dengan tombol panah atas */
+    gap: 6px;
   }
 }
 
@@ -190,5 +208,34 @@
   .modal-header,
   .modal-body {
     padding: 18px;
+  }
+
+  .site-footer {
+    padding: 44px 0 28px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+    padding-bottom: 32px; /* Memberi jarak lega di bawah "Contact" sebelum garis pembatas */
+    margin-bottom: 0;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-nav ul,
+  .footer-social ul {
+    gap: 10px;
+  }
+
+  .footer-bottom {
+    padding-top: 20px;
+    padding-right: 54px; /* Aman dari tombol scroll-to-top */
+    gap: 8px;
   }
 }
