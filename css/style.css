@@ -300,11 +300,6 @@ ul {
   transition: color var(--transition-fast);
 }
 
-.nav-num {
-  color: var(--primary);
-  font-size: 0.7rem;
-}
-
 .nav-link:hover,
 .nav-link.active {
   color: var(--deep-navy);
