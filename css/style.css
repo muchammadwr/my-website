@@ -300,11 +300,6 @@ ul {
   transition: color var(--transition-fast);
 }
 
-.nav-num {
-  color: var(--primary);
-  font-size: 0.7rem;
-}
-
 .nav-link:hover,
 .nav-link.active {
   color: var(--deep-navy);
@@ -1135,151 +1130,6 @@ ul {
 }
 
 /* ==========================================================================
-   G. DATA SCIENCE WORKFLOW
-   ========================================================================== */
-.workflow-section {
-  background: var(--surface);
-}
-
-.workflow-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.workflow-card {
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 26px;
-  position: relative;
-  transition: border-color var(--transition-fast);
-}
-
-.workflow-card:hover {
-  border-color: var(--primary);
-}
-
-.workflow-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.workflow-step {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.workflow-dot {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-  position: relative;
-}
-
-.workflow-dot::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -3px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.workflow-title {
-  font-size: var(--text-card);
-  font-weight: 700;
-  color: var(--deep-navy);
-  margin-bottom: 10px;
-}
-
-.workflow-desc {
-  color: var(--text-secondary);
-  font-size: 0.94rem;
-}
-
-/* ==========================================================================
-   H. CERTIFICATIONS & ACHIEVEMENTS
-   ========================================================================== */
-.certs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.cert-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition:
-    transform var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
-.cert-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary);
-}
-
-.cert-thumb {
-  height: 130px;
-  background: var(--gradient-soft-surface);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--primary);
-}
-
-.cert-body {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.cert-date {
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-}
-
-.cert-title {
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--deep-navy);
-  margin-bottom: 6px;
-}
-
-.cert-org {
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  margin-bottom: 18px;
-}
-
-.cert-link {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.cert-link:hover {
-  text-decoration: underline;
-}
-
-/* ==========================================================================
    I. CONTACT SECTION (EDITORIAL CTA BANNER)
    ========================================================================== */
 .contact-section {
@@ -1426,7 +1276,6 @@ ul {
   font-size: 0.72rem;
   line-height: 1.55;
 }
-
 
 /* Scroll-to-Top Button */
 .scroll-top-btn {
