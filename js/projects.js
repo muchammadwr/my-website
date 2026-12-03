@@ -275,7 +275,6 @@ function generateProjectSvg(type, title) {
 
 (function () {
   const container = document.getElementById("projects-container");
-  const filterButtons = document.querySelectorAll(".filter-btn");
   const modal = document.getElementById("project-modal");
   const modalTitle = document.getElementById("modal-title");
   const modalMeta = document.getElementById("modal-meta");
@@ -403,19 +402,6 @@ function generateProjectSvg(type, title) {
       lastFocusedElement.focus();
     }
   }
-
-  // Category Filter Listeners
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      renderProjects(btn.dataset.filter);
-    });
-  });
 
   // Delegated Click & Keyboard Triggers for Modal
   if (container) {
