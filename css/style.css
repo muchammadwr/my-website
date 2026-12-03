@@ -403,9 +403,11 @@ ul {
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(circle at 60% 40%, black 25%, transparent 80%);
-  -webkit-mask-image: radial-gradient(circle at 60% 40%,
-      black 25%,
-      transparent 80%);
+  -webkit-mask-image: radial-gradient(
+    circle at 60% 40%,
+    black 25%,
+    transparent 80%
+  );
   pointer-events: none;
 }
 
@@ -949,34 +951,6 @@ ul {
 /* ==========================================================================
    F. FEATURED PROJECTS (ASYMMETRIC LAYOUT)
    ========================================================================== */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 48px;
-}
-
-.filter-btn {
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: all var(--transition-fast);
-}
-
-.filter-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.filter-btn.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
-}
 
 [data-theme="dark"] .filter-btn.active {
   color: #061220;
