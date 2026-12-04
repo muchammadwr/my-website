@@ -1,7 +1,5 @@
 /**
- * Projects Data, Filtering & Interactive Case-Study Modal Module
- * Easily editable project records with custom technical SVG previews
- * (replace previewSvg with <img> paths in assets/images/projects/ anytime).
+ * Projects Data & Interactive Case-Study Modal Module
  */
 const PROJECTS_DATA = [
   {
@@ -9,7 +7,6 @@ const PROJECTS_DATA = [
     number: "01",
     title: "Consumer Financial Protection Bureau Complaints Analysis",
     category: "Data Analytics",
-    categories: ["Data Analytics", "Financial Analytics"],
     summary:
       "Comprehensive exploratory and trend analysis of financial consumer complaints to uncover product pain points, resolution bottlenecks, and customer experience drivers.",
     technologies: [
@@ -22,27 +19,6 @@ const PROJECTS_DATA = [
       "https://github.com/muchammadwr/consumer-financial-protection-bureau",
     liveUrl:
       "https://muchammadwr.github.io/consumer-financial-protection-bureau/",
-    businessProblem:
-      "Financial institutions face recurring regulatory scrutiny and customer churn when complaint spikes go undiagnosed across loan, credit, and banking product lines.",
-    objectives: [
-      "Identify the financial products and issue categories driving the highest complaint volume.",
-      "Evaluate response timeliness and dispute resolution outcomes across channels.",
-      "Translate complaint patterns into actionable service quality improvements.",
-    ],
-    dataset:
-      "Consumer Financial Protection Bureau (CFPB) public complaint records containing submission dates, product categories, sub-issues, company response statuses, and consumer dispute indicators.",
-    methodology:
-      "Performed structured data cleaning, date-cohort aggregation, Pareto (80/20) issue concentration analysis, and cross-tabulated resolution rate comparisons in Excel.",
-    keyFindings: [
-      "A concentrated subset of credit reporting and debt collection sub-issues accounted for the majority of recurring escalations.",
-      "Timely response rates varied significantly by submission channel and product complexity.",
-    ],
-    evaluationMetrics:
-      "N/A — Descriptive & Diagnostic Business Analytics Study",
-    recommendations: [
-      "Prioritize automated root-cause triage for top Pareto complaint categories.",
-      "Standardize response SLAs across high-friction product lines to lower consumer dispute rates.",
-    ],
     visualType: "trend",
   },
   {
@@ -50,33 +26,11 @@ const PROJECTS_DATA = [
     number: "02",
     title: "NRG Financial Analytics",
     category: "Financial Analytics",
-    categories: ["Financial Analytics", "Data Analytics"],
     summary:
       "SQL-powered profitability and scenario modeling pipeline built with Python and DuckDB to evaluate revenue drivers, cost structures, and margin sensitivity.",
     technologies: ["Python", "DuckDB", "SQL", "Financial Analytics"],
-    githubUrl: "https://github.com/wildanalkautsar",
+    githubUrl: "https://github.com/muchammadwr",
     liveUrl: "",
-    businessProblem:
-      "Leadership needed rapid, reproducible visibility into unit profitability and downside margin risks across shifting operational cost scenarios.",
-    objectives: [
-      "Consolidate multi-table financial records into a high-speed analytical DuckDB workflow.",
-      "Decompose gross and operating margins across segments and time periods.",
-      "Simulate best-case, baseline, and stress-test financial scenarios.",
-    ],
-    dataset:
-      "Structured financial ledger, revenue, and operational expense tables queried via DuckDB and processed in Python.",
-    methodology:
-      "Engineered analytical SQL views in DuckDB for variance and margin decomposition, paired with parameterized Python sensitivity models.",
-    keyFindings: [
-      "Isolated specific cost categories responsible for margin compression during peak volume periods.",
-      "Quantified break-even thresholds under +10% and +15% input cost scenarios.",
-    ],
-    evaluationMetrics:
-      "Variance Reconciliation Accuracy: 100% against ledger totals; 3-Scenario Sensitivity Matrix",
-    recommendations: [
-      "Reallocate budget toward higher-contribution segments identified in the margin bridge.",
-      "Adopt automated DuckDB SQL checks for monthly financial close reporting.",
-    ],
     visualType: "bars",
   },
   {
@@ -84,7 +38,6 @@ const PROJECTS_DATA = [
     number: "03",
     title: "Indonesian Supermarket Business Analytics",
     category: "Business Intelligence",
-    categories: ["Business Intelligence", "Data Analytics"],
     summary:
       "End-to-end retail sales performance and product assortment dashboard designed in Google Sheets and Looker Studio for regional store decision-making.",
     technologies: [
@@ -93,29 +46,8 @@ const PROJECTS_DATA = [
       "Business Intelligence",
       "KPI Design",
     ],
-    githubUrl: "https://github.com/wildanalkautsar",
+    githubUrl: "https://github.com/muchammadwr",
     liveUrl: "",
-    businessProblem:
-      "Store managers lacked an interactive, consolidated view of category revenue, branch performance, and basket trends across Indonesian supermarket outlets.",
-    objectives: [
-      "Track total sales, gross income, transaction volume, and average basket value in real time.",
-      "Compare branch and product-line performance to guide inventory and promotional focus.",
-      "Provide self-service filtering by branch, customer type, and payment method.",
-    ],
-    dataset:
-      "Indonesian supermarket transaction dataset covering branch locations, product lines, unit prices, quantities, tax, gross margin, and timestamps.",
-    methodology:
-      "Cleaned and standardized raw records in Google Sheets using calculated fields, then built a multi-page interactive Looker Studio executive dashboard.",
-    keyFindings: [
-      "Identified top-performing product lines driving peak weekend revenue across branches.",
-      "Revealed distinct payment method preferences and basket sizes between member and normal shoppers.",
-    ],
-    evaluationMetrics:
-      "Interactive KPI Scorecards, Branch YoY/MoM Benchmarks & Product Mix Ratios",
-    recommendations: [
-      "Bundle high-margin items with high-frequency staple categories during peak hours.",
-      "Tailor loyalty promotions to convert non-member repeat buyers.",
-    ],
     visualType: "dashboard",
   },
   {
@@ -123,33 +55,11 @@ const PROJECTS_DATA = [
     number: "04",
     title: "Bike Sharing Demand Analysis",
     category: "Forecasting",
-    categories: ["Forecasting", "Data Analytics"],
     summary:
       "Temporal demand exploration and interactive Streamlit web application analyzing hourly, seasonal, and weather-driven urban bike rental patterns.",
     technologies: ["Python", "Pandas", "Streamlit", "EDA", "Forecasting"],
-    githubUrl: "https://github.com/wildanalkautsar",
+    githubUrl: "https://github.com/muchammadwr",
     liveUrl: "",
-    businessProblem:
-      "Urban bike-sharing operators experience fleet shortages during commuter peaks and underutilization during adverse weather, impacting service availability.",
-    objectives: [
-      "Analyze hourly, weekday vs. weekend, and seasonal rental demand cycles.",
-      "Quantify the impact of temperature, humidity, and weather conditions on ridership.",
-      "Deploy an interactive Streamlit dashboard for operational fleet planning.",
-    ],
-    dataset:
-      "Historical Capital Bikeshare hourly and daily rental logs enriched with meteorological attributes (temperature, humidity, windspeed, weather situation).",
-    methodology:
-      "Conducted time-series decomposition, feature engineering (rush-hour flags, working-day indicators), statistical correlation testing, and Streamlit UI development.",
-    keyFindings: [
-      "Registered commuters generated sharp bimodal peaks (08:00 and 17:00–18:00) on weekdays, whereas casual riders peaked mid-afternoon on weekends.",
-      "Moderate temperatures and clear conditions strongly correlated with maximum fleet utilization.",
-    ],
-    evaluationMetrics:
-      "Seasonal & Hourly Demand Variance Explained; Interactive Streamlit Explorer",
-    recommendations: [
-      "Schedule fleet rebalancing prior to 07:30 and 16:30 on working days near transit hubs.",
-      "Align preventive maintenance windows with low-demand early morning and inclement weather periods.",
-    ],
     visualType: "timeseries",
   },
   {
@@ -157,33 +67,11 @@ const PROJECTS_DATA = [
     number: "05",
     title: "Customer Segmentation",
     category: "Machine Learning",
-    categories: ["Machine Learning", "Data Analytics"],
     summary:
       "Unsupervised K-Means clustering pipeline transforming customer behavioral and RFM metrics into distinct, actionable marketing personas.",
     technologies: ["Python", "Scikit-learn", "K-Means", "Clustering", "Pandas"],
-    githubUrl: "https://github.com/wildanalkautsar",
+    githubUrl: "https://github.com/muchammadwr",
     liveUrl: "",
-    businessProblem:
-      "One-size-fits-all marketing campaigns resulted in suboptimal retention and inefficient promotional spend across a diverse customer base.",
-    objectives: [
-      "Engineer behavioral and Recency-Frequency-Monetary (RFM) customer features.",
-      "Determine optimal cluster granularity using Elbow and Silhouette diagnostics.",
-      "Profile each customer cluster to guide targeted retention and upsell strategies.",
-    ],
-    dataset:
-      "Customer demographic and transactional purchase history dataset preprocessed with feature scaling and outlier treatment.",
-    methodology:
-      "Applied log-transformation and StandardScaler normalization, evaluated K=2 through K=8 via Inertia and Silhouette Score, and trained a Scikit-learn K-Means model.",
-    keyFindings: [
-      "Segmented customers into four clear behavioral tiers: High-Value Loyalists, Potential Growth Buyers, At-Risk Dormant Customers, and Price-Sensitive Occasional Shoppers.",
-      "High-value clusters exhibited significantly higher purchase frequency rather than isolated large orders.",
-    ],
-    evaluationMetrics:
-      "Validated via Elbow Method (Inertia inflection) & Silhouette Score cluster separation",
-    recommendations: [
-      "Launch automated win-back incentives triggered when customers transition toward the At-Risk segment.",
-      "Introduce tiered VIP perks to protect retention among High-Value Loyalists.",
-    ],
     visualType: "clusters",
   },
 ];
@@ -255,15 +143,12 @@ function generateProjectSvg(type, title) {
         <rect width="640" height="400" fill="var(--surface-subtle)"/>
         <line x1="70" y1="330" x2="580" y2="330" stroke="var(--border)" stroke-width="1.5"/>
         <line x1="70" y1="65" x2="70" y2="330" stroke="var(--border)" stroke-width="1.5"/>
-        <!-- Cluster 1 -->
         <g fill="var(--primary)" opacity="0.8">
           <circle cx="165" cy="255" r="7"/><circle cx="185" cy="272" r="6"/><circle cx="148" cy="275" r="8"/><circle cx="195" cy="245" r="6"/><circle cx="172" cy="235" r="7"/>
         </g>
-        <!-- Cluster 2 -->
         <g fill="var(--accent)" opacity="0.85">
           <circle cx="320" cy="185" r="7"/><circle cx="342" cy="198" r="8"/><circle cx="305" cy="208" r="6"/><circle cx="350" cy="172" r="7"/><circle cx="326" cy="162" r="6"/>
         </g>
-        <!-- Cluster 3 -->
         <g fill="var(--secondary)" opacity="0.9">
           <circle cx="475" cy="115" r="8"/><circle cx="498" cy="128" r="7"/><circle cx="460" cy="135" r="7"/><circle cx="510" cy="105" r="6"/><circle cx="485" cy="95" r="8"/>
         </g>
@@ -340,7 +225,7 @@ function generateProjectSvg(type, title) {
       <div class="modal-block modal-block-full">
         <h3>PROJECT SUMMARY</h3>
         <p>${project.summary}</p>
-        <div class="project-tags" style="margin-top: 16px; margin-bottom: 0;">
+        <div class="project-tags" style="margin-top: 16px;">
           ${project.technologies.map((tech) => `<span class="tech-tag mono">${tech}</span>`).join("")}
         </div>
       </div>
@@ -367,7 +252,6 @@ function generateProjectSvg(type, title) {
     `;
 
     modal.hidden = false;
-    renderProjects();
     document.body.style.overflow = "hidden";
     modalClose.focus();
   }
@@ -381,7 +265,6 @@ function generateProjectSvg(type, title) {
     }
   }
 
-  // Delegated Click & Keyboard Triggers for Modal
   if (container) {
     container.addEventListener("click", (event) => {
       const trigger = event.target.closest("[data-open-modal]");
@@ -419,6 +302,5 @@ function generateProjectSvg(type, title) {
     }
   });
 
-  // Initial Render
-  renderProjects("All");
+  renderProjects();
 })();

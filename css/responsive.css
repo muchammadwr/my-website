@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS (1024px Laptop, 768px Tablet, 375px-430px Mobile)
+   RESPONSIVE BREAKPOINTS (1024px Laptop, 860px Tablet, <= 480px Mobile)
    ========================================================================== */
 
 /* Laptop / Small Desktop (<= 1024px) */
@@ -18,10 +18,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .workflow-grid,
-  .certs-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .projects-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -110,23 +106,12 @@
     padding: 20px;
   }
 
-  .project-card:nth-child(even) .project-media {
-    order: 0;
-  }
-
-  .project-card:nth-child(even) .project-body {
-    order: 0;
-  }
-
-  .modal-section-grid {
-    grid-template-columns: 1fr;
-  }
-
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 28px 20px;
-    padding-bottom: 36px; /* Menambah jarak antara item "Contact" dan garis pembatas bawah */
+    padding-bottom: 36px;
   }
+
   .footer-brand {
     grid-column: 1 / -1;
     padding-bottom: 20px;
@@ -141,7 +126,7 @@
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    padding-right: 56px; /* Mencegah teks bertabrakan dengan tombol panah atas */
+    padding-right: 56px;
     gap: 6px;
   }
 }
@@ -169,18 +154,9 @@
     width: 100%;
   }
 
-  .skill-items {
-    grid-template-columns: 1fr;
-  }
-
   .stats-grid {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-  }
-
-  .workflow-grid,
-  .certs-grid {
-    grid-template-columns: 1fr;
   }
 
   .timeline {
@@ -189,10 +165,6 @@
 
   .timeline-marker {
     left: -29px;
-  }
-
-  .timeline-content {
-    padding: 20px;
   }
 
   .contact-banner {
@@ -224,7 +196,7 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 16px;
-    padding-bottom: 32px; /* Memberi jarak lega di bawah "Contact" sebelum garis pembatas */
+    padding-bottom: 32px;
     margin-bottom: 0;
   }
 
@@ -241,15 +213,18 @@
 
   .footer-bottom {
     padding-top: 20px;
-    padding-right: 54px; /* Aman dari tombol scroll-to-top */
+    padding-right: 54px;
     gap: 8px;
   }
 
+  /* Kembalikan rata kiri di layar HP sempit agar tidak muncul spasi renggang */
   .hero-description,
   .editorial-prose p,
   .timeline-desc,
-  .education-thesis {
-    text-align: justify;
+  .education-thesis,
+  .project-desc,
+  .modal-block p {
+    text-align: left;
   }
 
   .footer-tagline {

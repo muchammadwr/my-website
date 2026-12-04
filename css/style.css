@@ -254,24 +254,6 @@ ul {
   object-fit: contain;
 }
 
-.logo-title {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--deep-navy);
-  transition: color var(--transition-fast);
-}
-
-.brand-logo:hover .logo-title {
-  color: var(--primary);
-}
-
-.brand-logo:hover .logo-box {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
 .logo-meta {
   color: var(--text-secondary);
   display: none;
@@ -473,6 +455,7 @@ ul {
   max-width: 60ch;
   margin-bottom: 32px;
   text-align: justify;
+  text-justify: inter-word;
 }
 
 .hero-actions {
@@ -545,7 +528,6 @@ ul {
   aspect-ratio: 4 / 4.4;
   object-fit: cover;
   object-position: center 15%;
-  /* Menggeser fokus gambar sedikit ke bawah */
 }
 
 .portrait-placeholder {
@@ -734,6 +716,14 @@ ul {
   margin-bottom: 18px;
 }
 
+.timeline-badge {
+  color: var(--primary);
+  background: var(--tag-bg);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
 .education-list {
   display: flex;
   flex-direction: column;
@@ -777,17 +767,13 @@ ul {
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.55;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .education-thesis strong {
   color: var(--text-main);
   font-weight: 600;
-}
-
-.timeline-desc,
-.education-thesis {
-  text-align: justify;
-  text-justify: inter-word;
 }
 
 /* ==========================================================================
@@ -854,13 +840,8 @@ ul {
   flex-shrink: 0;
 }
 
-.skill-item:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
 /* ==========================================================================
-   E. EXPERIENCE & EDUCATION TIMELINE
+   E. EXPERIENCE TIMELINE
    ========================================================================== */
 .timeline-section {
   background: var(--surface);
@@ -931,16 +912,13 @@ ul {
   font-size: 0.95rem;
   line-height: 1.65;
   max-width: 72ch;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* ==========================================================================
-   F. FEATURED PROJECTS (ASYMMETRIC LAYOUT)
+   F. FEATURED PROJECTS (3-COLUMN COMPACT GRID)
    ========================================================================== */
-
-[data-theme="dark"] .filter-btn.active {
-  color: #061220;
-}
-
 .projects-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -948,7 +926,6 @@ ul {
   align-items: stretch;
 }
 
-/* Kartu Vertikal Memanjang per Kolom */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -967,12 +944,6 @@ ul {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: var(--primary);
-}
-
-/* Nonaktifkan urutan selang-seling agar gambar selalu rapi di atas */
-.project-card:nth-child(even) .project-media,
-.project-card:nth-child(even) .project-body {
-  order: unset;
 }
 
 .project-media {
@@ -994,6 +965,7 @@ ul {
   object-fit: cover;
   transition: transform 320ms ease;
 }
+
 .project-card:hover .project-media svg,
 .project-card:hover .project-media img {
   transform: scale(1.02);
@@ -1003,27 +975,6 @@ ul {
   display: flex;
   flex-direction: column;
   flex: 1;
-}
-
-.project-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.project-number {
-  color: var(--primary);
-  font-weight: 700;
-}
-
-.project-category-pill {
-  background: var(--tag-bg);
-  color: var(--primary);
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-weight: 600;
 }
 
 .project-title {
@@ -1054,18 +1005,11 @@ ul {
   text-justify: inter-word;
   hyphens: auto;
 }
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
-}
-
-.education-thesis,
-.timeline-desc,
-.modal-block p {
-  text-align: justify;
-  text-justify: inter-word;
 }
 
 .tech-tag {
@@ -1076,7 +1020,6 @@ ul {
   border-radius: 4px;
 }
 
-/* Dorong bagian link ke bawah kartu agar sejajar rata antar kolom */
 .project-links {
   margin-top: auto;
   display: flex;
@@ -1100,11 +1043,6 @@ ul {
 
 .project-link:hover {
   color: var(--primary);
-}
-
-.project-link-primary {
-  color: var(--primary);
-  margin-left: auto;
 }
 
 .project-link-live {
@@ -1207,9 +1145,11 @@ ul {
 .footer-tagline {
   margin-top: 12px;
   color: var(--text-secondary);
-  max-width: 38ch;
+  max-width: 34ch;
   font-size: 0.93rem;
   line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .footer-heading {
@@ -1218,8 +1158,6 @@ ul {
   font-weight: 700;
   margin-bottom: 14px;
   letter-spacing: 0.06em;
-  text-align: justify;
-  text-justify: inter-word;
 }
 
 .footer-nav ul,
@@ -1249,7 +1187,6 @@ ul {
 .footer-bottom {
   padding-top: 24px;
   padding-right: 54px;
-  /* Ruang aman agar tidak tertutup tombol scroll-to-top */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1390,12 +1327,6 @@ ul {
   display: block;
 }
 
-.modal-section-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
 .modal-block {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
@@ -1415,18 +1346,11 @@ ul {
   letter-spacing: 0.04em;
 }
 
-.modal-block p,
-.modal-block li {
+.modal-block p {
   font-size: 0.95rem;
   color: var(--text-main);
-}
-
-.modal-block ul {
-  list-style: disc;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .modal-footer-links {

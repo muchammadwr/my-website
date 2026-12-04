@@ -8,7 +8,7 @@
       name="description"
       content="Portfolio of Muchammad Wildan Alkautsar, Data Scientist &amp; Data Analyst specializing in statistical analysis, business intelligence, machine learning, and predictive modeling."
     />
-    <link rel="icon" type="image/svg+xml" href="/assets/icons/mh.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/mh.svg" />
 
     <!-- Open Graph Metadata -->
     <meta
@@ -60,24 +60,12 @@
           aria-label="Primary Navigation"
         >
           <ul class="nav-list">
-            <li>
-              <a href="#home" class="nav-link active">Home</a>
-            </li>
-            <li>
-              <a href="#about" class="nav-link">About</a>
-            </li>
-            <li>
-              <a href="#skills" class="nav-link">Skills</a>
-            </li>
-            <li>
-              <a href="#experience" class="nav-link">Experience</a>
-            </li>
-            <li>
-              <a href="#projects" class="nav-link">Projects</a>
-            </li>
-            <li>
-              <a href="#contact" class="nav-link">Contact</a>
-            </li>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
           </ul>
         </nav>
 
@@ -89,7 +77,7 @@
             aria-label="Switch to dark mode"
             title="Toggle color theme"
           >
-            <!-- Sun Icon (shown in Dark Mode to switch to Light) -->
+            <!-- Sun Icon (Dark Mode -> Light Mode) -->
             <svg
               class="icon-sun"
               width="18"
@@ -112,7 +100,7 @@
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
-            <!-- Moon Icon (shown in Light Mode to switch to Dark) -->
+            <!-- Moon Icon (Light Mode -> Dark Mode) -->
             <svg
               class="icon-moon"
               width="18"
@@ -290,7 +278,6 @@
                     this.nextElementSibling.style.display = 'flex';
                   "
                 />
-                <!-- Clean SVG Placeholder if profile.jpg is not yet added -->
                 <div
                   class="portrait-placeholder"
                   style="display: none"
@@ -308,7 +295,7 @@
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                   </svg>
-                  <span class="mono">assets/images/wildan.jpg</span>
+                  <span class="mono">assets/images/cartoon-wildan.png</span>
                 </div>
                 <div class="portrait-caption">
                   <span class="status-dot"></span>
@@ -389,7 +376,7 @@
               </div>
             </aside>
 
-            <!-- Right Column: Narrative + Editable Statistics -->
+            <!-- Right Column: Narrative + Metrics + Education -->
             <div class="about-content reveal">
               <div class="editorial-prose">
                 <p>
@@ -445,7 +432,6 @@
                 </div>
 
                 <div class="education-list">
-                  <!-- Degree 1 -->
                   <div class="education-entry">
                     <div class="education-row">
                       <div>
@@ -464,7 +450,7 @@
                       network security, and quantitative problem-solving.
                     </p>
                   </div>
-                  <!-- Degree 2 -->
+
                   <div class="education-entry">
                     <div class="education-row">
                       <div>
@@ -984,7 +970,6 @@
             </p>
           </header>
 
-          <!-- Asymmetric Alternating Project Cards (Populated via js/projects.js) -->
           <div
             class="projects-list"
             id="projects-container"
@@ -1007,10 +992,7 @@
               </p>
 
               <div class="contact-actions">
-                <a
-                  href="mailto:wildan.alkautsar@example.com"
-                  class="btn btn-white"
-                >
+                <a href="mailto:muchammadwr@gmail.com" class="btn btn-white">
                   <svg
                     width="16"
                     height="16"
@@ -1055,9 +1037,9 @@
       <div class="container footer-grid">
         <div class="footer-brand">
           <a href="#home" class="brand-logo" aria-label="Muchammad Wildan Home">
-            <span class="logo-box"
-              ><img src="assets/icons/mh.svg" alt="Logo WH" class="logo-img"
-            /></span>
+            <span class="logo-box">
+              <img src="assets/icons/mh.svg" alt="Logo WH" class="logo-img" />
+            </span>
             <span class="footer-name">Muchammad Wildan Alkautsar</span>
           </a>
           <p class="footer-tagline">
@@ -1081,7 +1063,7 @@
         <div class="footer-social">
           <span class="footer-heading mono">CONNECT</span>
           <ul>
-            <li><a href="mailto:wildan.alkautsar@example.com">Email</a></li>
+            <li><a href="mailto:muchammadwr@gmail.com">Email</a></li>
             <li>
               <a
                 href="https://linkedin.com/in/muchammadwr"
@@ -1107,7 +1089,7 @@
           &copy; <span id="current-year"></span> Muchammad Wildan Alkautsar. All
           rights reserved.
         </p>
-        <p class="mono">Muchammad Wildan Alkautsar &amp; Data Scientist</p>
+        <p class="mono">Muchammad Wildan Alkautsar &mdash; Data Scientist</p>
       </div>
     </footer>
 
@@ -1170,9 +1152,7 @@
           </button>
         </header>
 
-        <div class="modal-body" id="modal-body">
-          <!-- Populated dynamically by js/projects.js -->
-        </div>
+        <div class="modal-body" id="modal-body"></div>
       </div>
     </div>
 
