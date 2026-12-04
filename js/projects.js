@@ -283,68 +283,45 @@ function generateProjectSvg(type, title) {
 
   let lastFocusedElement = null;
 
-  function renderProjects(filterCategory = "All") {
+  function renderProjects() {
     if (!container) return;
 
-    const filtered =
-      filterCategory === "All"
-        ? PROJECTS_DATA
-        : PROJECTS_DATA.filter((project) =>
-            project.categories.includes(filterCategory),
-          );
-
-    container.innerHTML = filtered
-      .map(
-        (project) => `
+    container.innerHTML = PROJECTS_DATA.map(
+      (project) => `
         <article class="project-card" data-project-id="${project.id}">
-          <div class="project-media" role="button" tabindex="0" data-open-modal="${project.id}" aria-label="View case study for ${project.title}">
+          <div class="project-media" role="button" tabindex="0" data-open-modal="${project.id}" aria-label="View details for ${project.title}">
             ${generateProjectSvg(project.visualType, project.title)}
           </div>
           <div class="project-body">
-            <div class="project-meta-row">
-              <span class="project-number mono">PROJECT // ${project.number}</span>
-              <span class="project-category-pill mono">${project.category}</span>
-            </div>
             <h3 class="project-title">
               <button type="button" class="project-title-btn" data-open-modal="${project.id}">
                 ${project.title}
               </button>
             </h3>
             <p class="project-desc">${project.summary}</p>
-            <div class="project-tags">
-              ${project.technologies.map((tech) => `<span class="tech-tag mono">${tech}</span>`).join("")}
-            </div>
             <div class="project-links">
               <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
                 </svg>
-                <span>GitHub</span>
+                <span>GitHub Repository</span>
               </a>
               ${
                 project.liveUrl
-                  ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link">
-                      <span>Live Demo</span>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link project-link-live">
+                      <span>Live</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
                       </svg>
                     </a>`
                   : ""
               }
-              <button type="button" class="project-link project-link-primary" data-open-modal="${project.id}">
-                <span>Case Study Details</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
             </div>
           </div>
         </article>
       `,
-      )
-      .join("");
+    ).join("");
   }
 
   function openProjectModal(projectId) {
@@ -390,6 +367,7 @@ function generateProjectSvg(type, title) {
     `;
 
     modal.hidden = false;
+    renderProjects();
     document.body.style.overflow = "hidden";
     modalClose.focus();
   }

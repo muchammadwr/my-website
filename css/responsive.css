@@ -22,6 +22,10 @@
   .certs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .projects-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
 }
 
 /* Tablet (<= 860px) */
