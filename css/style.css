@@ -784,79 +784,79 @@ ul {
   font-weight: 600;
 }
 
+.timeline-desc,
+.education-thesis {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 /* ==========================================================================
    D. TECHNICAL SKILLS
    ========================================================================== */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: 20px;
 }
 
 .skill-category-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 28px;
+  padding: 22px 24px;
   box-shadow: var(--shadow-sm);
-  transition:
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .skill-category-card:hover {
   border-color: var(--primary);
 }
 
-.skill-cat-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 16px;
-  margin-bottom: 20px;
+.skill-cat-title {
+  font-size: 1.05rem;
+  color: var(--deep-navy);
+  font-weight: 700;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--border);
 }
 
-.skill-cat-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--tag-bg);
-  color: var(--primary);
-  font-weight: 700;
-}
-
-.skill-cat-title {
-  font-size: var(--text-card);
-  color: var(--deep-navy);
-  font-weight: 700;
-}
-
 .skill-items {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .skill-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 7px;
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  font-size: 0.92rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--deep-navy);
+  color: var(--text-main);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
-.skill-icon {
+.skill-item:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.skill-logo {
   color: var(--primary);
   flex-shrink: 0;
+}
+
+.skill-item:hover {
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 /* ==========================================================================
@@ -868,9 +868,9 @@ ul {
 
 .timeline {
   position: relative;
-  max-width: 860px;
-  padding-left: 32px;
-  border-left: 1.5px solid var(--border);
+  max-width: 820px;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -878,74 +878,59 @@ ul {
 
 .timeline-item {
   position: relative;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .timeline-marker {
   position: absolute;
-  left: -39px;
-  top: 24px;
-  width: 13px;
-  height: 13px;
+  left: -34px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--surface);
-  border: 2.5px solid var(--primary);
+  border: 2px solid var(--primary);
 }
 
-.timeline-content {
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 26px 28px;
-}
-
-.timeline-top {
+.timeline-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 6px 16px;
   margin-bottom: 10px;
 }
 
-.timeline-badge {
-  color: var(--primary);
-  background: var(--tag-bg);
-  padding: 3px 9px;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
-.timeline-date {
-  color: var(--text-secondary);
-}
-
 .timeline-title {
-  font-size: var(--text-card);
+  font-size: 1.15rem;
   color: var(--deep-navy);
   font-weight: 700;
-  margin-bottom: 4px;
+  line-height: 1.3;
+  margin-bottom: 3px;
 }
 
 .timeline-org {
   font-weight: 600;
-  color: var(--secondary);
-  margin-bottom: 12px;
-  font-size: 0.95rem;
+  color: var(--primary);
+  font-size: 0.92rem;
+}
+
+.timeline-date {
+  color: var(--text-secondary);
+  padding-top: 2px;
 }
 
 .timeline-desc {
-  color: var(--text-main);
-  margin-bottom: 14px;
-}
-
-.timeline-achievements {
-  list-style: disc;
-  padding-left: 20px;
   color: var(--text-secondary);
-  font-size: 0.93rem;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 72ch;
 }
 
 /* ==========================================================================
@@ -1065,12 +1050,22 @@ ul {
   font-size: 0.9rem;
   line-height: 1.55;
   margin-bottom: 18px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
+}
+
+.education-thesis,
+.timeline-desc,
+.modal-block p {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .tech-tag {
@@ -1223,6 +1218,8 @@ ul {
   font-weight: 700;
   margin-bottom: 14px;
   letter-spacing: 0.06em;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .footer-nav ul,
