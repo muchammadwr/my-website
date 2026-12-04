@@ -92,7 +92,9 @@
   }
 
   .about-sidebar {
+    width: 100%;
     max-width: 420px;
+    margin: 0 auto;
   }
 
   .skills-grid {
@@ -241,5 +243,17 @@
     padding-top: 20px;
     padding-right: 54px; /* Aman dari tombol scroll-to-top */
     gap: 8px;
+  }
+
+  .hero-description,
+  .editorial-prose p,
+  .timeline-desc,
+  .education-thesis {
+    text-align: justify;
+  }
+
+  .footer-tagline {
+    max-width: 100%;
+    text-align: left;
   }
 }
