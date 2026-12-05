@@ -5,10 +5,11 @@ const PROJECTS_DATA = [
   {
     id: "cfpb-complaints",
     number: "01",
-    title: "Consumer Financial Protection Bureau Complaints Analysis",
+    title:
+      "Consumer Financial Protection Bureau (CFPB): Financial Consumer Complaints Analytics",
     category: "Data Analytics",
     summary:
-      "Comprehensive exploratory and trend analysis of financial consumer complaints to uncover product pain points, resolution bottlenecks, and customer experience drivers.",
+      "An end-to-end data analytics project using Microsoft Excel to analyze Bank of America’s consumer complaints from 2017 to 2023. The project aims to identify complaint trends, understand recurring financial product issues, evaluate company response patterns, and provide actionable recommendations to improve customer experience and operational performance.",
     technologies: [
       "Excel",
       "Data Analytics",
@@ -19,18 +20,24 @@ const PROJECTS_DATA = [
       "https://github.com/muchammadwr/consumer-financial-protection-bureau",
     liveUrl:
       "https://muchammadwr.github.io/consumer-financial-protection-bureau/",
+    image:
+      "https://raw.githubusercontent.com/muchammadwr/consumer-financial-protection-bureau/main/images/dashboard.png",
     visualType: "trend",
   },
   {
     id: "nrg-financial-analytics",
     number: "02",
-    title: "NRG Financial Analytics",
+    title: "Nordic Retail Group: Finance Analytics",
     category: "Financial Analytics",
     summary:
-      "SQL-powered profitability and scenario modeling pipeline built with Python and DuckDB to evaluate revenue drivers, cost structures, and margin sensitivity.",
+      "This project analyzes the financial performance of Nordic Retail Group to identify why strong revenue does not translate into profitability. By examining cost structures, operational efficiency, and scenario risks, the analysis uncovers structural inefficiencies and provides actionable recommendations to improve cost management and achieve sustainable profitability.",
     technologies: ["Python", "DuckDB", "SQL", "Financial Analytics"],
-    githubUrl: "https://github.com/muchammadwr",
-    liveUrl: "",
+    githubUrl:
+      "https://github.com/muchammadwr/nordic-retail-group-finance-analytics",
+    liveUrl:
+      "https://muchammadwr.github.io/nordic-retail-group-finance-analytics/",
+    image:
+      "https://raw.githubusercontent.com/muchammadwr/nordic-retail-group-finance-analytics/main/images/p%26l.png",
     visualType: "bars",
   },
   {
@@ -46,8 +53,12 @@ const PROJECTS_DATA = [
       "Business Intelligence",
       "KPI Design",
     ],
-    githubUrl: "https://github.com/muchammadwr",
-    liveUrl: "",
+    githubUrl:
+      "https://github.com/muchammadwr/indonesian-supermarket-business-sales-analysis",
+    liveUrl:
+      "https://muchammadwr.github.io/indonesian-supermarket-business-sales-analysis/",
+    image:
+      "https://raw.githubusercontent.com/muchammadwr/indonesian-supermarket-business-sales-analysis/main/images/dashboard.png",
     visualType: "dashboard",
   },
   {
@@ -60,6 +71,7 @@ const PROJECTS_DATA = [
     technologies: ["Python", "Pandas", "Streamlit", "EDA", "Forecasting"],
     githubUrl: "https://github.com/muchammadwr",
     liveUrl: "",
+    image: "assets/images/projects/bike-sharing-demand.png",
     visualType: "timeseries",
   },
   {
@@ -72,6 +84,7 @@ const PROJECTS_DATA = [
     technologies: ["Python", "Scikit-learn", "K-Means", "Clustering", "Pandas"],
     githubUrl: "https://github.com/muchammadwr",
     liveUrl: "",
+    image: "assets/images/projects/customer-segmentation.png",
     visualType: "clusters",
   },
 ];
@@ -158,6 +171,23 @@ function generateProjectSvg(type, title) {
   return visuals[type] || visuals.trend;
 }
 
+function renderProjectVisual(project) {
+  if (project.image) {
+    return `
+      <img
+        src="${project.image}"
+        alt="${project.title} preview"
+        loading="lazy"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      />
+      <div class="project-svg-fallback" style="display: none; width: 100%; height: 100%;">
+        ${generateProjectSvg(project.visualType, project.title)}
+      </div>
+    `;
+  }
+  return generateProjectSvg(project.visualType, project.title);
+}
+
 (function () {
   const container = document.getElementById("projects-container");
   const modal = document.getElementById("project-modal");
@@ -175,7 +205,7 @@ function generateProjectSvg(type, title) {
       (project) => `
         <article class="project-card" data-project-id="${project.id}">
           <div class="project-media" role="button" tabindex="0" data-open-modal="${project.id}" aria-label="View details for ${project.title}">
-            ${generateProjectSvg(project.visualType, project.title)}
+            ${renderProjectVisual(project)}
           </div>
           <div class="project-body">
             <h3 class="project-title">
@@ -219,7 +249,7 @@ function generateProjectSvg(type, title) {
 
     modalBody.innerHTML = `
       <div class="modal-hero-visual">
-        ${generateProjectSvg(project.visualType, project.title)}
+        ${renderProjectVisual(project)}
       </div>
 
       <div class="modal-block modal-block-full">
