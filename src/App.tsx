@@ -1,38 +1,106 @@
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { ScrollToTop } from "@/components/layout/ScrollToTop";
-import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
-import { Experience } from "@/components/sections/Experience";
-import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
-import { Skills } from "@/components/sections/Skills";
+import { useCallback, useState } from 'react';
+import { CareerChronicle } from '@/components/CareerChronicle';
+import { ClassifiedsFooter } from '@/components/ClassifiedsFooter';
+import { ContactModal } from '@/components/ContactModal';
+import { EditorialPortrait } from '@/components/EditorialPortrait';
+import { HeroSection } from '@/components/HeroSection';
+import { MastheadHeader } from '@/components/MastheadHeader';
+import { ProjectArchive } from '@/components/ProjectArchive';
+import { ProjectClippingModal } from '@/components/ProjectClippingModal';
+import { SkillTicker } from '@/components/SkillTicker';
+import { PROJECTS_DATA } from '@/data/chronicleData';
+import { useChronicleTheme } from '@/hooks/useChronicleTheme';
+import { useModalEffect } from '@/hooks/useModalEffect';
+import type { Project } from '@/types/chronicle';
 
-export function App() {
+export default function App() {
+  const { theme, isDark, toggleTheme } = useChronicleTheme();
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
+  const closeAllModals = useCallback(() => {
+    setSelectedProject(null);
+    setIsContactOpen(false);
+  }, []);
+
+  useModalEffect(Boolean(selectedProject || isContactOpen), closeAllModals);
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+    <div
+      data-theme={theme}
+      className={`chronicle-root min-h-screen transition-colors duration-300 ${
+        isDark
+          ? 'bg-[#080E1C] text-[#F1F5F9]'
+          : 'bg-[#FAF9F6] text-[#0B1221]'
+      }`}
+    >
+      {/* Subtle Newsprint Grain Texture */}
+      <div
+        className="pointer-events-none fixed inset-0 z-30 opacity-[0.03]"
+        style={{
+          backgroundImage: `radial-gradient(${
+            isDark ? '#F1F5F9' : '#0B1221'
+          } 0.65px, transparent 0.65px)`,
+          backgroundSize: '16px 16px',
+        }}
+      />
+
+      {/* Main Broadsheet Container */}
+      <div
+        className={`print-sheet relative mx-auto max-w-6xl border-x px-4 py-6 sm:px-8 sm:py-8 md:px-12 ${
+          isDark
+            ? 'border-[#1E293B] bg-[#080E1C] shadow-[0_12px_40px_rgba(2,6,23,0.75)]'
+            : 'border-[#CBD5E1] bg-[#FAF9F6] shadow-[0_6px_30px_rgba(15,37,87,0.06)]'
+        }`}
       >
-        Skip to main content
-      </a>
+        <MastheadHeader isDark={isDark} onToggleTheme={toggleTheme} />
 
-      <Navbar />
+        {/* 12-Column Broadsheet Body */}
+        <main className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
+          {/* Left & Center Column (8 cols) */}
+          <div
+            className={`space-y-9 lg:col-span-8 lg:border-r lg:pr-8 ${
+              isDark ? 'lg:border-[#1E293B]' : 'lg:border-[#CBD5E1]'
+            }`}
+          >
+            <HeroSection isDark={isDark} />
 
-      <main id="main-content">
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contact />
-      </main>
+            <ProjectArchive
+              projects={PROJECTS_DATA}
+              isDark={isDark}
+              onSelectProject={setSelectedProject}
+            />
+          </div>
 
-      <Footer />
-      <ScrollToTop />
+          {/* Right Sidebar (4 cols) */}
+          <aside className="space-y-8 lg:col-span-4 lg:pl-8">
+            <EditorialPortrait isDark={isDark} />
+            <SkillTicker isDark={isDark} />
+            <CareerChronicle isDark={isDark} />
+          </aside>
+        </main>
+
+        <ClassifiedsFooter
+          isDark={isDark}
+          onOpenContact={() => setIsContactOpen(true)}
+        />
+      </div>
+
+      {/* Modals */}
+      {selectedProject && (
+        <ProjectClippingModal
+          project={selectedProject}
+          isDark={isDark}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
+
+      {isContactOpen && (
+        <ContactModal
+          isDark={isDark}
+          onClose={() => setIsContactOpen(false)}
+        />
+      )}
     </div>
   );
 }
-
-export default App;
