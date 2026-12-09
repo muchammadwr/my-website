@@ -2,9 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-website-react</title>
+    <title>Muchammad Wildan Alkautsar - Data Scientist</title>
+    <meta
+      name="description"
+      content="Portfolio of Muchammad Wildan Alkautsar, Data Scientist & Data Analyst specializing in statistical analysis, business intelligence, machine learning, and predictive modeling."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/mh.svg" />
+
+    <!-- Open Graph Metadata -->
+    <meta
+      property="og:title"
+      content="Muchammad Wildan Alkautsar — Data Scientist | Data Analyst"
+    />
+    <meta
+      property="og:description"
+      content="Turning complex data into meaningful insights through statistical analysis, machine learning, and business intelligence."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Prevent Theme Flash on Load -->
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem("mw-portfolio-theme");
+        const isDark =
+          savedTheme === "dark" ||
+          (!savedTheme &&
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (isDark) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
