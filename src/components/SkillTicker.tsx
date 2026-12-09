@@ -1,11 +1,13 @@
 import { BarChartIcon } from '@/components/Icons';
 import { SKILL_GROUPS } from '@/data/chronicleData';
+import type { ChronicleContent } from '@/types/chronicle';
 
 interface SkillTickerProps {
   isDark: boolean;
+  content: ChronicleContent['skills'];
 }
 
-export function SkillTicker({ isDark }: SkillTickerProps) {
+export function SkillTicker({ isDark, content }: SkillTickerProps) {
   return (
     <section
       aria-labelledby="skill-ticker-heading"
@@ -32,7 +34,7 @@ export function SkillTicker({ isDark }: SkillTickerProps) {
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            Bursa Keahlian Teknis
+            {content.heading}
           </h2>
         </div>
         <span
@@ -40,7 +42,7 @@ export function SkillTicker({ isDark }: SkillTickerProps) {
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}
         >
-          TICKER
+          {content.tickerLabel}
         </span>
       </div>
 

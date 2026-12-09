@@ -4,14 +4,17 @@ import {
   LinkedinIcon,
   MailIcon,
 } from '@/components/Icons';
+import type { ChronicleContent } from '@/types/chronicle';
 
 interface ClassifiedsFooterProps {
   isDark: boolean;
+  content: ChronicleContent['footer'];
   onOpenContact: () => void;
 }
 
 export function ClassifiedsFooter({
   isDark,
+  content,
   onOpenContact,
 }: ClassifiedsFooterProps) {
   return (
@@ -27,14 +30,14 @@ export function ClassifiedsFooter({
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            IKLAN BARIS &amp; MEJA REDAKSI
+            {content.kicker}
           </span>
           <h2
             className={`font-masthead text-2xl font-bold tracking-tight ${
               isDark ? 'text-[#F1F5F9]' : 'text-[#0F2557]'
             }`}
           >
-            Kolom Korespondensi &amp; Tautan Resmi
+            {content.heading}
           </h2>
         </div>
         <span
@@ -42,7 +45,7 @@ export function ClassifiedsFooter({
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}
         >
-          MALANG • YOGYAKARTA • REMOTE
+          {content.location}
         </span>
       </div>
 
@@ -64,7 +67,7 @@ export function ClassifiedsFooter({
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            <span>01. PORTAL WEB</span>
+            <span>{content.webLabel}</span>
             <GlobeIcon className="h-3.5 w-3.5" />
           </div>
           <div className="font-masthead text-lg font-bold group-hover:underline">
@@ -75,7 +78,7 @@ export function ClassifiedsFooter({
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}
           >
-            Publikasi proyek, tulisan analitik, dan arsip portofolio lengkap.
+            {content.webDesc}
           </p>
         </a>
 
@@ -95,7 +98,7 @@ export function ClassifiedsFooter({
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            <span>02. KODE &amp; NOTEBOOK</span>
+            <span>{content.githubLabel}</span>
             <GithubIcon className="h-3.5 w-3.5" />
           </div>
           <div className="font-masthead text-lg font-bold group-hover:underline">
@@ -106,7 +109,7 @@ export function ClassifiedsFooter({
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}
           >
-            Repositori Python, kueri SQL, dan aplikasi visualisasi data.
+            {content.githubDesc}
           </p>
         </a>
 
@@ -126,18 +129,18 @@ export function ClassifiedsFooter({
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            <span>03. JARINGAN KARIER</span>
+            <span>{content.linkedinLabel}</span>
             <LinkedinIcon className="h-3.5 w-3.5" />
           </div>
           <div className="font-masthead text-lg font-bold group-hover:underline">
-            LinkedIn Profile
+            {content.linkedinTitle}
           </div>
           <p
             className={`mt-1 font-editorial text-xs ${
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}
           >
-            Muchammad Wildan Alkautsar — Rekrutmen &amp; koneksi profesional.
+            {content.linkedinDesc}
           </p>
         </a>
 
@@ -156,18 +159,18 @@ export function ClassifiedsFooter({
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            <span>04. SURAT REDAKSI</span>
+            <span>{content.letterLabel}</span>
             <MailIcon className="h-3.5 w-3.5" />
           </div>
           <div className="font-masthead text-lg font-bold">
-            Kirim Pesan Langsung
+            {content.letterTitle}
           </div>
           <p
             className={`mt-1 font-editorial text-xs ${
               isDark ? 'text-slate-300' : 'text-slate-700'
             }`}
           >
-            Salin email atau kirim formulir diskusi kerja &amp; kolaborasi →
+            {content.letterDesc}
           </p>
         </button>
       </div>
@@ -193,7 +196,7 @@ export function ClassifiedsFooter({
           </span>
         </div>
         <div className="font-mono-meta text-[11px]">
-          DITERBITKAN DALAM FORMAT BROADSHEET DIGITAL • REACT + TYPESCRIPT
+          {content.colophon}
         </div>
       </div>
     </footer>

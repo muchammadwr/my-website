@@ -1,11 +1,21 @@
 import { MoonIcon, PrinterIcon, SunIcon } from '@/components/Icons';
+import type { ChronicleContent, Language } from '@/types/chronicle';
 
 interface MastheadHeaderProps {
   isDark: boolean;
   onToggleTheme: () => void;
+  language: Language;
+  onChangeLanguage: (language: Language) => void;
+  content: ChronicleContent['masthead'];
 }
 
-export function MastheadHeader({ isDark, onToggleTheme }: MastheadHeaderProps) {
+export function MastheadHeader({
+  isDark,
+  onToggleTheme,
+  language,
+  onChangeLanguage,
+  content,
+}: MastheadHeaderProps) {
   return (
     <header>
       {/* Top Edition Utility Strip */}
@@ -18,7 +28,7 @@ export function MastheadHeader({ isDark, onToggleTheme }: MastheadHeaderProps) {
       >
         {/* Edition Metadata */}
         <div className="font-semibold tracking-wider uppercase">
-          VOL. XXVI • NO. 12 • MALANG — YOGYAKARTA • DESEMBER 2026
+          {content.editionMeta}
         </div>
 
         {/* Live Availability Indicator */}
@@ -33,15 +43,49 @@ export function MastheadHeader({ isDark, onToggleTheme }: MastheadHeaderProps) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
-          <span>TERSEDIA: DATA &amp; MARKETING ANALYST</span>
+          <span>{content.availability}</span>
         </div>
 
-        {/* Print / CV & Dark/Light Mode Toggle */}
-        <div className="no-print flex items-center gap-2">
+        {/* Language, Print / CV & Dark/Light Mode Controls */}
+        <div className="no-print flex flex-wrap items-center gap-2">
+          {/* EN / ID Language Switcher */}
+          <div
+            role="group"
+            aria-label={content.languageToggleAria}
+            className={`inline-flex border ${
+              isDark
+                ? 'border-[#1E293B] bg-[#0E172A]'
+                : 'border-[#CBD5E1] bg-[#F2F0E9]'
+            }`}
+          >
+            {(['en', 'id'] as const).map((lang) => {
+              const isActive = language === lang;
+              return (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => onChangeLanguage(lang)}
+                  aria-pressed={isActive}
+                  className={`cursor-pointer px-2 py-1 text-[11px] font-semibold uppercase transition-colors ${
+                    isActive
+                      ? isDark
+                        ? 'bg-[#60A5FA] text-[#080E1C]'
+                        : 'bg-[#0F2557] text-[#FAF9F6]'
+                      : isDark
+                        ? 'text-slate-300 hover:text-[#60A5FA]'
+                        : 'text-slate-700 hover:text-[#0F2557]'
+                  }`}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             type="button"
             onClick={() => window.print()}
-            title="Cetak Halaman Portofolio / Simpan sebagai PDF CV"
+            title={content.printTitle}
             className={`inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11px] font-medium transition-colors ${
               isDark
                 ? 'border-[#1E293B] bg-[#0E172A] text-slate-200 hover:border-[#60A5FA] hover:text-[#60A5FA]'
@@ -49,13 +93,13 @@ export function MastheadHeader({ isDark, onToggleTheme }: MastheadHeaderProps) {
             }`}
           >
             <PrinterIcon className="h-3.5 w-3.5" />
-            <span>Cetak / CV</span>
+            <span>{content.printLabel}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label="Ubah Mode Gelap atau Terang"
+            aria-label={content.themeToggleAria}
             className={`inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1 text-[11px] font-semibold transition-colors ${
               isDark
                 ? 'border-[#60A5FA]/60 bg-[#0E172A] text-[#60A5FA] hover:bg-[#60A5FA] hover:text-[#080E1C]'
@@ -86,7 +130,7 @@ export function MastheadHeader({ isDark, onToggleTheme }: MastheadHeaderProps) {
         }`}
       >
         <span className="h-2 w-2 rounded-full bg-emerald-500" />
-        <span>TERSEDIA: DATA &amp; MARKETING ANALYST</span>
+        <span>{content.availability}</span>
       </div>
 
       {/* Central Broadsheet Masthead */}
@@ -96,11 +140,11 @@ export function MastheadHeader({ isDark, onToggleTheme }: MastheadHeaderProps) {
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}
         >
-          <span className="hidden md:inline">ARSIP PORTOFOLIO RESMI</span>
+          <span className="hidden md:inline">{content.archiveTag}</span>
           <span className="mx-auto font-editorial text-xs italic tracking-normal normal-case md:mx-0">
-            “Muchammad Wildan Alkautsar — Data Analyst, Data Scientist &amp; Marketing Analyst”
+            {content.subtitleQuote}
           </span>
-          <span className="hidden md:inline">S.M. &amp; S.KOM. (CAND.)</span>
+          <span className="hidden md:inline">{content.credentialsTag}</span>
         </div>
 
         <h1
@@ -116,7 +160,7 @@ export function MastheadHeader({ isDark, onToggleTheme }: MastheadHeaderProps) {
             isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
           }`}
         >
-          JURNAL ANALITIKA DATA, RISET KUANTITATIF &amp; STRATEGI PERTUMBUHAN DIGITAL
+          {content.tagline}
         </p>
       </div>
     </header>

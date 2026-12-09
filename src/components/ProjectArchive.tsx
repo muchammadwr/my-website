@@ -1,15 +1,17 @@
 import { ProjectCard } from '@/components/ProjectCard';
-import type { Project } from '@/types/chronicle';
+import type { ChronicleContent, Project } from '@/types/chronicle';
 
 interface ProjectArchiveProps {
   projects: Project[];
   isDark: boolean;
+  content: ChronicleContent['projects'];
   onSelectProject: (project: Project) => void;
 }
 
 export function ProjectArchive({
   projects,
   isDark,
+  content,
   onSelectProject,
 }: ProjectArchiveProps) {
   return (
@@ -28,7 +30,7 @@ export function ProjectArchive({
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            ARSIP STUDI KASUS
+            {content.kicker}
           </span>
           <h2
             id="archive-heading"
@@ -36,7 +38,7 @@ export function ProjectArchive({
               isDark ? 'text-[#F1F5F9]' : 'text-[#0F2557]'
             }`}
           >
-            Laporan Investigasi Proyek &amp; Analisis Terapan
+            {content.heading}
           </h2>
         </div>
         <span
@@ -44,7 +46,7 @@ export function ProjectArchive({
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}
         >
-          TOTAL {projects.length} LAPORAN
+          {content.totalLabel(projects.length)}
         </span>
       </div>
 
@@ -55,6 +57,7 @@ export function ProjectArchive({
             key={project.id}
             project={project}
             isDark={isDark}
+            readFullLabel={content.readFullClipping}
             onSelect={onSelectProject}
           />
         ))}

@@ -6,20 +6,22 @@ import {
   SendIcon,
 } from '@/components/Icons';
 import { CONTACT_EMAIL } from '@/data/chronicleData';
+import type { ChronicleContent } from '@/types/chronicle';
 
 interface ContactModalProps {
   isDark: boolean;
+  content: ChronicleContent['contact'];
   onClose: () => void;
 }
 
-export function ContactModal({ isDark, onClose }: ContactModalProps) {
+export function ContactModal({ isDark, content, onClose }: ContactModalProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [senderName, setSenderName] = useState('');
-  const [senderSubject, setSenderSubject] = useState(
-    'Peluang Karier Data / Marketing Analyst',
-  );
+  const [selectedSubjectIdx, setSelectedSubjectIdx] = useState(0);
   const [senderMessage, setSenderMessage] = useState('');
   const [formSubmittedMessage, setFormSubmittedMessage] = useState('');
+
+  const senderSubject = content.subjects[selectedSubjectIdx] ?? content.subjects[0];
 
   const handleCopyEmail = async () => {
     try {
@@ -50,13 +52,13 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
     if (!trimmedName || !trimmedMsg) return;
 
     setFormSubmittedMessage(
-      `Draf korespondensi dari ${trimmedName} mengenai "${senderSubject}" telah disiapkan untuk dikirim ke ${CONTACT_EMAIL}.`,
+      content.draftPrepared(trimmedName, senderSubject, CONTACT_EMAIL),
     );
 
     const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
       `[THE WILDAN CHRONICLE] ${senderSubject} — ${trimmedName}`,
     )}&body=${encodeURIComponent(
-      `Halo Muchammad Wildan Alkautsar,\n\n${trimmedMsg}\n\nSalam,\n${trimmedName}`,
+      `${content.mailtoGreeting}\n\n${trimmedMsg}\n\n${content.mailtoSignoff}\n${trimmedName}`,
     )}`;
 
     setTimeout(() => {
@@ -91,7 +93,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            MEJA KORESPONDENSI
+            {content.deskLabel}
           </span>
           <button
             type="button"
@@ -102,7 +104,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
                 : 'border-[#CBD5E1] bg-[#F2F0E9] text-[#0B1221]'
             }`}
           >
-            <span>TUTUP</span>
+            <span>{content.closeLabel}</span>
             <CloseIcon className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -113,17 +115,18 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
             isDark ? 'text-[#F1F5F9]' : 'text-[#0F2557]'
           }`}
         >
-          Hubungi Muchammad Wildan Alkautsar
+          {content.heading}
         </h2>
         <p
           className={`mt-1.5 font-editorial text-sm ${
             isDark ? 'text-slate-300' : 'text-slate-700'
           }`}
         >
-          Tersedia untuk peluang peran <strong>Data Analyst</strong>,{' '}
-          <strong>Data Scientist</strong>, dan{' '}
-          <strong>Marketing Analyst</strong> di Yogyakarta, Malang, maupun
-          Remote.
+          {content.introPrefix}
+          <strong>Data Analyst</strong>, <strong>Data Scientist</strong>,{' '}
+          {content.introAnd}
+          <strong>Marketing Analyst</strong>
+          {content.introSuffix}
         </p>
 
         {/* One-Click Email Copy Box */}
@@ -147,12 +150,12 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
             {copiedEmail ? (
               <>
                 <CheckIcon className="h-3.5 w-3.5" />
-                <span>TERSALIN</span>
+                <span>{content.copiedLabel}</span>
               </>
             ) : (
               <>
                 <CopyIcon className="h-3.5 w-3.5" />
-                <span>SALIN EMAIL</span>
+                <span>{content.copyEmailLabel}</span>
               </>
             )}
           </button>
@@ -165,7 +168,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
               htmlFor="inquiry-name"
               className="mb-1 block font-mono-meta text-[11px] uppercase tracking-wider"
             >
-              Nama / Institusi
+              {content.nameLabel}
             </label>
             <input
               id="inquiry-name"
@@ -173,7 +176,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
               required
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
-              placeholder="Contoh: Tim Rekrutmen / HRD"
+              placeholder={content.namePlaceholder}
               className={`w-full border px-3 py-2 font-editorial text-sm focus:outline-none ${
                 isDark
                   ? 'border-[#1E293B] bg-[#0E172A] text-[#F1F5F9] focus:border-[#60A5FA]'
@@ -187,28 +190,23 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
               htmlFor="inquiry-subject"
               className="mb-1 block font-mono-meta text-[11px] uppercase tracking-wider"
             >
-              Topik Korespondensi
+              {content.subjectLabel}
             </label>
             <select
               id="inquiry-subject"
-              value={senderSubject}
-              onChange={(e) => setSenderSubject(e.target.value)}
+              value={selectedSubjectIdx}
+              onChange={(e) => setSelectedSubjectIdx(Number(e.target.value))}
               className={`w-full border px-3 py-2 font-editorial text-sm focus:outline-none ${
                 isDark
                   ? 'border-[#1E293B] bg-[#0E172A] text-[#F1F5F9] focus:border-[#60A5FA]'
                   : 'border-[#CBD5E1] bg-[#F2F0E9] text-[#0B1221] focus:border-[#0F2557]'
               }`}
             >
-              <option value="Peluang Karier Data / Marketing Analyst">
-                Peluang Karier Data / Marketing Analyst
-              </option>
-              <option value="Kolaborasi Proyek Data Science & BI">
-                Kolaborasi Proyek Data Science &amp; BI
-              </option>
-              <option value="Audit SEO, GEO & Web Analytics">
-                Audit SEO, GEO &amp; Web Analytics
-              </option>
-              <option value="Korespondensi Umum">Korespondensi Umum</option>
+              {content.subjects.map((subject, idx) => (
+                <option key={subject} value={idx}>
+                  {subject}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -217,7 +215,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
               htmlFor="inquiry-message"
               className="mb-1 block font-mono-meta text-[11px] uppercase tracking-wider"
             >
-              Pesan Singkat
+              {content.messageLabel}
             </label>
             <textarea
               id="inquiry-message"
@@ -225,7 +223,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
               required
               value={senderMessage}
               onChange={(e) => setSenderMessage(e.target.value)}
-              placeholder="Tuliskan detail peluang atau jadwal diskusi..."
+              placeholder={content.messagePlaceholder}
               className={`w-full border px-3 py-2 font-editorial text-sm focus:outline-none ${
                 isDark
                   ? 'border-[#1E293B] bg-[#0E172A] text-[#F1F5F9] focus:border-[#60A5FA]'
@@ -256,7 +254,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
                   : 'border-[#CBD5E1] text-slate-600 hover:text-black'
               }`}
             >
-              BATAL
+              {content.cancelLabel}
             </button>
             <button
               type="submit"
@@ -267,7 +265,7 @@ export function ContactModal({ isDark, onClose }: ContactModalProps) {
               }`}
             >
               <SendIcon className="h-3.5 w-3.5" />
-              <span>KIRIM PESAN</span>
+              <span>{content.sendLabel}</span>
             </button>
           </div>
         </form>

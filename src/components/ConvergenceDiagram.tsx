@@ -1,8 +1,14 @@
+import type { ChronicleContent } from '@/types/chronicle';
+
 interface ConvergenceDiagramProps {
   isDark: boolean;
+  content: ChronicleContent['diagram'];
 }
 
-export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
+export function ConvergenceDiagram({
+  isDark,
+  content,
+}: ConvergenceDiagramProps) {
   return (
     <figure
       className={`mb-5 border p-3 sm:p-4 ${
@@ -22,7 +28,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
           viewBox="0 0 800 280"
           className="block h-auto w-full"
           role="img"
-          aria-label="Diagram Interseksi Manajemen Bisnis, Data Science/BI, dan Digital Growth"
+          aria-label={content.ariaLabel}
         >
           <defs>
             <pattern
@@ -81,7 +87,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontWeight="700"
               fill={isDark ? '#60A5FA' : '#0F2557'}
             >
-              I. BUSINESS MANAGEMENT
+              {content.domain1Title}
             </text>
             <text
               x="149"
@@ -91,7 +97,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontSize="13.5"
               fill={isDark ? '#F1F5F9' : '#0B1221'}
             >
-              Sarjana Manajemen (S.M.)
+              {content.domain1Degree}
             </text>
             <text
               x="149"
@@ -101,7 +107,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontSize="13"
               fill={isDark ? '#CBD5E1' : '#334155'}
             >
-              Riset Kuantitatif, Operasi
+              {content.domain1Line1}
             </text>
             <text
               x="149"
@@ -111,7 +117,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontSize="13"
               fill={isDark ? '#CBD5E1' : '#334155'}
             >
-              &amp; Keputusan Strategis
+              {content.domain1Line2}
             </text>
             <text
               x="149"
@@ -121,7 +127,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontSize="9.5"
               fill={isDark ? '#94A3B8' : '#475569'}
             >
-              UNIV. TERBUKA • IPK 3.22
+              {content.domain1Footer}
             </text>
           </g>
 
@@ -162,7 +168,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontWeight="700"
               fill={isDark ? '#60A5FA' : '#0F2557'}
             >
-              II. DATA SCIENCE &amp; BI
+              {content.domain2Title}
             </text>
             <text
               x="400"
@@ -215,7 +221,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontWeight="700"
               fill={isDark ? '#60A5FA' : '#0F2557'}
             >
-              III. DIGITAL GROWTH
+              {content.domain3Title}
             </text>
             <text
               x="651"
@@ -225,7 +231,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontSize="13.5"
               fill={isDark ? '#F1F5F9' : '#0B1221'}
             >
-              S1 Informatika (SiberMu)
+              {content.domain3Degree}
             </text>
             <text
               x="651"
@@ -235,7 +241,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontSize="13"
               fill={isDark ? '#CBD5E1' : '#334155'}
             >
-              Technical SEO, GEO/AEO
+              {content.domain3Line1}
             </text>
             <text
               x="651"
@@ -245,7 +251,7 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
               fontSize="13"
               fill={isDark ? '#CBD5E1' : '#334155'}
             >
-              &amp; Web Analytics Stack
+              {content.domain3Line2}
             </text>
             <text
               x="651"
@@ -265,11 +271,8 @@ export function ConvergenceDiagram({ isDark }: ConvergenceDiagramProps) {
           isDark ? 'text-slate-400' : 'text-slate-600'
         }`}
       >
-        <span>
-          FIG. 01 — Model Konvergensi Kompetensi: Manajemen Bisnis, Sains Data
-          &amp; Pertumbuhan Digital.
-        </span>
-        <span>DCML TENSORFLOW CERTIFIED</span>
+        <span>{content.caption}</span>
+        <span>{content.certBadge}</span>
       </figcaption>
     </figure>
   );

@@ -3,17 +3,19 @@ import {
   BookOpenIcon,
   CloseIcon,
 } from '@/components/Icons';
-import type { Project } from '@/types/chronicle';
+import type { ChronicleContent, Project } from '@/types/chronicle';
 
 interface ProjectClippingModalProps {
   project: Project;
   isDark: boolean;
+  content: ChronicleContent['projects'];
   onClose: () => void;
 }
 
 export function ProjectClippingModal({
   project,
   isDark,
+  content,
   onClose,
 }: ProjectClippingModalProps) {
   return (
@@ -61,7 +63,7 @@ export function ProjectClippingModal({
                 : 'border-[#CBD5E1] bg-[#F2F0E9] text-[#0B1221] hover:border-[#0F2557]'
             }`}
           >
-            <span>TUTUP</span>
+            <span>{content.closeLabel}</span>
             <CloseIcon className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -118,7 +120,7 @@ export function ProjectClippingModal({
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            Metodologi &amp; Tahapan Eksekusi
+            {content.methodologyHeading}
           </h3>
           <ul
             className={`space-y-1.5 font-editorial text-sm ${
@@ -206,7 +208,7 @@ export function ProjectClippingModal({
                 : 'text-slate-600 hover:text-black'
             }`}
           >
-            Kembali ke Lembaran
+            {content.backToSheet}
           </button>
         </div>
       </div>

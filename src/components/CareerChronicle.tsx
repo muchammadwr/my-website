@@ -3,13 +3,19 @@ import {
   BriefcaseIcon,
   GraduationCapIcon,
 } from '@/components/Icons';
-import { EXPERIENCE_ITEMS } from '@/data/chronicleData';
+import type { ChronicleContent, ExperienceItem } from '@/types/chronicle';
 
 interface CareerChronicleProps {
   isDark: boolean;
+  items: ExperienceItem[];
+  content: ChronicleContent['career'];
 }
 
-export function CareerChronicle({ isDark }: CareerChronicleProps) {
+export function CareerChronicle({
+  isDark,
+  items,
+  content,
+}: CareerChronicleProps) {
   return (
     <section aria-labelledby="career-chronicle-heading">
       <div
@@ -29,7 +35,7 @@ export function CareerChronicle({ isDark }: CareerChronicleProps) {
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            Kronik Karier &amp; Pendidikan
+            {content.heading}
           </h2>
         </div>
         <span
@@ -37,13 +43,13 @@ export function CareerChronicle({ isDark }: CareerChronicleProps) {
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}
         >
-          ARSIP
+          {content.archiveLabel}
         </span>
       </div>
 
       {/* Experience List */}
       <div className="space-y-4">
-        {EXPERIENCE_ITEMS.map((item) => (
+        {items.map((item) => (
           <div
             key={item.id}
             className={`border-b pb-4 ${
@@ -108,7 +114,7 @@ export function CareerChronicle({ isDark }: CareerChronicleProps) {
               isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
             }`}
           >
-            Pendidikan &amp; Sertifikasi
+            {content.educationHeading}
           </span>
         </div>
 
@@ -119,14 +125,14 @@ export function CareerChronicle({ isDark }: CareerChronicleProps) {
             }`}
           >
             <div className="font-masthead font-bold">
-              Sarjana Manajemen (S.M.)
+              {content.degree1Title}
             </div>
             <div
               className={`font-mono-meta text-[11px] ${
                 isDark ? 'text-slate-400' : 'text-slate-600'
               }`}
             >
-              Universitas Terbuka • IPK 3.22
+              {content.degree1Meta}
             </div>
           </li>
 
@@ -136,14 +142,14 @@ export function CareerChronicle({ isDark }: CareerChronicleProps) {
             }`}
           >
             <div className="font-masthead font-bold">
-              S1 Informatika (Mahasiswa Aktif)
+              {content.degree2Title}
             </div>
             <div
               className={`font-mono-meta text-[11px] ${
                 isDark ? 'text-slate-400' : 'text-slate-600'
               }`}
             >
-              Universitas Siber Muhammadiyah (SiberMu)
+              {content.degree2Meta}
             </div>
           </li>
 
@@ -162,7 +168,7 @@ export function CareerChronicle({ isDark }: CareerChronicleProps) {
                   isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
                 }`}
               >
-                SERTIFIKASI KOMPETENSI ML
+                {content.certBadge}
               </div>
             </div>
           </li>

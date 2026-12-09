@@ -4,10 +4,16 @@ import type { Project } from '@/types/chronicle';
 interface ProjectCardProps {
   project: Project;
   isDark: boolean;
+  readFullLabel: string;
   onSelect: (project: Project) => void;
 }
 
-export function ProjectCard({ project, isDark, onSelect }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  isDark,
+  readFullLabel,
+  onSelect,
+}: ProjectCardProps) {
   return (
     <article
       onClick={() => onSelect(project)}
@@ -82,7 +88,7 @@ export function ProjectCard({ project, isDark, onSelect }: ProjectCardProps) {
               : 'border-[#CBD5E1] text-[#0F2557]'
           }`}
         >
-          <span>Baca Kliping Lengkap</span>
+          <span>{readFullLabel}</span>
           <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
       </div>

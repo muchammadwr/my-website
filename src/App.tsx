@@ -8,18 +8,31 @@ import { MastheadHeader } from '@/components/MastheadHeader';
 import { ProjectArchive } from '@/components/ProjectArchive';
 import { ProjectClippingModal } from '@/components/ProjectClippingModal';
 import { SkillTicker } from '@/components/SkillTicker';
-import { PROJECTS_DATA } from '@/data/chronicleData';
+import {
+  CHRONICLE_CONTENT,
+  EXPERIENCE_BY_LANG,
+  PROJECTS_BY_LANG,
+} from '@/data/chronicleData';
+import { useChronicleLanguage } from '@/hooks/useChronicleLanguage';
 import { useChronicleTheme } from '@/hooks/useChronicleTheme';
 import { useModalEffect } from '@/hooks/useModalEffect';
-import type { Project } from '@/types/chronicle';
 
 export default function App() {
   const { theme, isDark, toggleTheme } = useChronicleTheme();
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const { language, setLanguage } = useChronicleLanguage();
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
+    null,
+  );
   const [isContactOpen, setIsContactOpen] = useState(false);
 
+  const content = CHRONICLE_CONTENT[language];
+  const projects = PROJECTS_BY_LANG[language];
+  const experienceItems = EXPERIENCE_BY_LANG[language];
+  const selectedProject =
+    projects.find((item) => item.id === selectedProjectId) ?? null;
+
   const closeAllModals = useCallback(() => {
-    setSelectedProject(null);
+    setSelectedProjectId(null);
     setIsContactOpen(false);
   }, []);
 
@@ -53,7 +66,13 @@ export default function App() {
             : 'border-[#CBD5E1] bg-[#FAF9F6] shadow-[0_6px_30px_rgba(15,37,87,0.06)]'
         }`}
       >
-        <MastheadHeader isDark={isDark} onToggleTheme={toggleTheme} />
+        <MastheadHeader
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          language={language}
+          onChangeLanguage={setLanguage}
+          content={content.masthead}
+        />
 
         {/* 12-Column Broadsheet Body */}
         <main className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
@@ -63,25 +82,36 @@ export default function App() {
               isDark ? 'lg:border-[#1E293B]' : 'lg:border-[#CBD5E1]'
             }`}
           >
-            <HeroSection isDark={isDark} />
+            <HeroSection
+              isDark={isDark}
+              language={language}
+              content={content.hero}
+              diagramContent={content.diagram}
+            />
 
             <ProjectArchive
-              projects={PROJECTS_DATA}
+              projects={projects}
               isDark={isDark}
-              onSelectProject={setSelectedProject}
+              content={content.projects}
+              onSelectProject={(project) => setSelectedProjectId(project.id)}
             />
           </div>
 
           {/* Right Sidebar (4 cols) */}
           <aside className="space-y-8 lg:col-span-4 lg:pl-8">
-            <EditorialPortrait isDark={isDark} />
-            <SkillTicker isDark={isDark} />
-            <CareerChronicle isDark={isDark} />
+            <EditorialPortrait isDark={isDark} content={content.portrait} />
+            <SkillTicker isDark={isDark} content={content.skills} />
+            <CareerChronicle
+              isDark={isDark}
+              items={experienceItems}
+              content={content.career}
+            />
           </aside>
         </main>
 
         <ClassifiedsFooter
           isDark={isDark}
+          content={content.footer}
           onOpenContact={() => setIsContactOpen(true)}
         />
       </div>
@@ -91,13 +121,15 @@ export default function App() {
         <ProjectClippingModal
           project={selectedProject}
           isDark={isDark}
-          onClose={() => setSelectedProject(null)}
+          content={content.projects}
+          onClose={() => setSelectedProjectId(null)}
         />
       )}
 
       {isContactOpen && (
         <ContactModal
           isDark={isDark}
+          content={content.contact}
           onClose={() => setIsContactOpen(false)}
         />
       )}

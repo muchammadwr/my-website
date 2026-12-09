@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { PROFILE_PHOTO_SRC } from '@/data/chronicleData';
+import type { ChronicleContent } from '@/types/chronicle';
 
 interface EditorialPortraitProps {
   isDark: boolean;
+  content: ChronicleContent['portrait'];
 }
 
-export function EditorialPortrait({ isDark }: EditorialPortraitProps) {
+export function EditorialPortrait({ isDark, content }: EditorialPortraitProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
     <figure
-      aria-label="Potret Muchammad Wildan Alkautsar"
+      aria-label={content.ariaLabel}
       className={`border p-3.5 sm:p-4 ${
         isDark
           ? 'border-[#1E293B] bg-[#0E172A]'
@@ -30,7 +32,7 @@ export function EditorialPortrait({ isDark }: EditorialPortraitProps) {
             isDark ? 'text-[#60A5FA]' : 'text-[#0F2557]'
           }`}
         >
-          POTRET REDAKSI
+          {content.plateLabel}
         </span>
         <span>FIG. 00 • 1:1</span>
       </div>
@@ -96,7 +98,7 @@ export function EditorialPortrait({ isDark }: EditorialPortraitProps) {
                 isDark ? 'text-slate-300' : 'text-slate-700'
               }`}
             >
-              Ruang Potret Persegi (1:1)
+              {content.placeholderLabel}
             </p>
             <p
               className={`mt-1.5 font-mono-meta text-[10px] ${
@@ -127,7 +129,7 @@ export function EditorialPortrait({ isDark }: EditorialPortraitProps) {
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}
         >
-          Data &amp; Marketing Analyst • S.M.
+          {content.roleCaption}
         </div>
       </figcaption>
     </figure>
