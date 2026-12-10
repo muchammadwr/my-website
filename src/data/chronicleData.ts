@@ -1,3 +1,4 @@
+import profilePhoto from '@/assets/images/photo.jpeg';
 import type {
   ChronicleContent,
   ExperienceItem,
@@ -7,7 +8,7 @@ import type {
 } from '@/types/chronicle';
 
 export const CONTACT_EMAIL = 'muchammadwildanalkautsar@gmail.com';
-export const PROFILE_PHOTO_SRC = '/assets/images/profile-wildan.jpg';
+export const PROFILE_PHOTO_SRC = profilePhoto;
 
 export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
   en: [
@@ -423,7 +424,7 @@ export const CHRONICLE_CONTENT: Record<Language, ChronicleContent> = {
       ariaLabel: 'Portrait of Muchammad Wildan Alkautsar',
       plateLabel: 'EDITORIAL PORTRAIT',
       placeholderLabel: 'Square Portrait Frame (1:1)',
-      roleCaption: 'Data & Marketing Analyst • S.M.',
+      roleCaption: 'Data Scientist',
     },
     skills: {
       heading: 'Technical Skills Exchange',
@@ -543,7 +544,7 @@ export const CHRONICLE_CONTENT: Record<Language, ChronicleContent> = {
       ariaLabel: 'Potret Muchammad Wildan Alkautsar',
       plateLabel: 'POTRET REDAKSI',
       placeholderLabel: 'Ruang Potret Persegi (1:1)',
-      roleCaption: 'Data & Marketing Analyst • S.M.',
+      roleCaption: 'Data Scientist',
     },
     skills: {
       heading: 'Bursa Keahlian Teknis',
