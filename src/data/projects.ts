@@ -132,6 +132,41 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
         },
       ],
     },
+    {
+      id: 'ut-quantitative-wlb-research',
+      reportNumber: 'REPORT #04',
+      category: 'Research & ML',
+      date: 'JAN 2026',
+      title:
+        'Quantitative Study on Work-Life Balance & Academic Achievement (N=150)',
+      subtitle:
+        'Empirical statistical modeling of 150 working university students in the Universitas Terbuka Student Research Program.',
+      summary:
+        'Quantitative investigation using IBM SPSS on 150 working-student respondents to evaluate the impact of work-life balance and time management on academic performance.',
+      methodology: [
+        'Design of a Likert-scale questionnaire instrument and primary data collection from N=150 respondents.',
+        'Construct validity testing, internal reliability (Cronbach’s Alpha), and classical assumption tests in IBM SPSS.',
+        'Bivariate correlation and linear regression analysis to test research hypothesis significance.',
+      ],
+      keyMetrics: [
+        { label: 'Sample Size', value: 'N = 150 Respondents' },
+        { label: 'Analysis Tool', value: 'IBM SPSS' },
+        { label: 'Institution', value: 'Universitas Terbuka' },
+      ],
+      narrative: [
+        'Students pursuing higher education while working full-time face complex time and energy allocation challenges. Conducted under the Universitas Terbuka Student Research Program, this study measures those empirical effects.',
+        'Primary survey data from 150 working students was analyzed in IBM SPSS to validate the measurement instrument and test the statistical relationship between work-life balance dimensions and academic GPA.',
+        'The findings deliver evidence-based recommendations for distance-learning institutions in designing more adaptive student support systems.',
+      ],
+      tags: ['SPSS', 'Quantitative Research', 'N=150', 'Universitas Terbuka'],
+      links: [
+        { label: 'Publication on wildanhaya.my.id', url: 'https://wildanhaya.my.id' },
+        {
+          label: 'LinkedIn Profile',
+          url: 'https://www.linkedin.com/in/muchammad-wildan-alkautsar',
+        },
+      ],
+    },
   ],
   id: [
     {
@@ -227,6 +262,41 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
       links: [
         { label: 'Dokumentasi GitHub', url: 'https://github.com/wildanhaya' },
         { label: 'Portofolio wildanhaya.my.id', url: 'https://wildanhaya.my.id' },
+      ],
+    },
+    {
+      id: 'ut-quantitative-wlb-research',
+      reportNumber: 'LAPORAN #04',
+      category: 'Riset & ML',
+      date: 'JAN 2026',
+      title:
+        'Riset Kuantitatif Keseimbangan Kerja-Hidup & Prestasi Akademik (N=150)',
+      subtitle:
+        'Pemodelan statistik empiris terhadap 150 mahasiswa pekerja dalam Program Riset Mahasiswa Universitas Terbuka.',
+      summary:
+        'Investigasi kuantitatif menggunakan SPSS terhadap 150 responden mahasiswa pekerja untuk menguji pengaruh work-life balance dan manajemen waktu terhadap capaian prestasi akademik.',
+      methodology: [
+        'Penyusunan instrumen kuesioner berskala Likert dan pengumpulan data primer dari N=150 responden.',
+        'Uji validitas konstruk, reliabilitas internal (Cronbach’s Alpha), dan uji asumsi klasik di IBM SPSS.',
+        'Analisis korelasi bivariat dan regresi linier untuk menguji signifikansi hipotesis penelitian.',
+      ],
+      keyMetrics: [
+        { label: 'Ukuran Sampel', value: 'N = 150 Responden' },
+        { label: 'Perangkat Analisis', value: 'IBM SPSS' },
+        { label: 'Institusi', value: 'Universitas Terbuka' },
+      ],
+      narrative: [
+        'Mahasiswa yang menempuh pendidikan tinggi sembari bekerja penuh waktu menghadapi tantangan alokasi energi dan waktu yang kompleks. Riset ini dilaksanakan dalam kerangka Program Riset Mahasiswa Universitas Terbuka untuk mengukur dampak empirisnya.',
+        'Sebanyak 150 sampel mahasiswa pekerja dianalisis menggunakan IBM SPSS guna memvalidasi instrumen pengukuran serta menguji hubungan statistik antara dimensi keseimbangan kerja-hidup dan indeks prestasi akademik.',
+        'Hasil penelitian menyajikan rekomendasi praktis berbasis bukti bagi institusi pendidikan jarak jauh dalam merancang sistem dukungan belajar yang adaptif.',
+      ],
+      tags: ['SPSS', 'Riset Kuantitatif', 'N=150', 'Universitas Terbuka'],
+      links: [
+        { label: 'Publikasi di wildanhaya.my.id', url: 'https://wildanhaya.my.id' },
+        {
+          label: 'Profil LinkedIn',
+          url: 'https://www.linkedin.com/in/muchammad-wildan-alkautsar',
+        },
       ],
     },
     {
