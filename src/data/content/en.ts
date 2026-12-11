@@ -1,9 +1,15 @@
 import type { ChronicleContent } from '@/types/chronicle';
 
+const now = new Date()
+const currentMonthYear = now
+  .toLocaleDateString('en-UK', { month: 'long', year: 'numeric' })
+  .toUpperCase();
+
+
 export const CHRONICLE_CONTENT_EN: ChronicleContent = {
   masthead: {
-    editionMeta: 'VOL. XXVI • NO. 12 • MALANG — YOGYAKARTA • DECEMBER 2026',
-    availability: 'AVAILABLE: DATA & MARKETING ANALYST',
+    editionMeta: `VOL. XXVI • NO. 12 • YOGYAKARTA • ${currentMonthYear}`,
+    availability: 'AVAILABLE',
     printTitle: 'Print Portfolio Sheet / Save as PDF CV',
     printLabel: 'Print / CV',
     themeToggleAria: 'Toggle Dark or Light Mode',
@@ -11,7 +17,7 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     archiveTag: 'OFFICIAL PORTFOLIO ARCHIVE',
     subtitleQuote:
       '“Muchammad Wildan Alkautsar — Data Analyst, Data Scientist & Marketing Analyst”',
-    credentialsTag: 'B.MGMT. & B.SC. CS (CAND.)',
+    credentialsTag: 'B.MGMT. & B.SC. CS',
     tagline:
       'JOURNAL OF DATA ANALYTICS, QUANTITATIVE RESEARCH & DIGITAL GROWTH STRATEGY',
   },
@@ -22,8 +28,8 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
       'Bridging Business Intuition and Algorithmic Precision in the Era of Data-Driven Decisions',
     deck: 'Combining managerial acuity with computational engineering by Muchammad Wildan Alkautsar to turn raw data into measurable growth.',
     bylineAuthor: 'BY: MUCHAMMAD WILDAN ALKAUTSAR',
-    bylineLocation: 'MALANG • OPEN TO RELOCATE TO YOGYAKARTA / REMOTE',
-    dateline: 'MALANG / YOGYAKARTA —',
+    bylineLocation: 'YOGYAKARTA',
+    dateline: 'YOGYAKARTA',
   },
   diagram: {
     ariaLabel:
@@ -46,7 +52,7 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     ariaLabel: 'Portrait of Muchammad Wildan Alkautsar',
     plateLabel: 'EDITORIAL PORTRAIT',
     placeholderLabel: 'Square Portrait Frame (1:1)',
-    roleCaption: 'Data & Marketing Analyst • S.M.',
+    roleCaption: 'Data Scientist',
   },
   skills: {
     heading: 'Technical Skills Exchange',
@@ -70,6 +76,11 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     closeLabel: 'CLOSE',
     methodologyHeading: 'Methodology & Execution Steps',
     backToSheet: 'Back to Broadsheet',
+    paginationAria: 'Project archive pagination',
+    previousPage: 'PREV',
+    nextPage: 'NEXT',
+    pageRangeLabel: (start, end, total) =>
+      `SHOWING ${start}–${end} OF ${total}`,
   },
   contact: {
     deskLabel: 'CORRESPONDENCE DESK',
@@ -77,7 +88,7 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     heading: 'Contact Muchammad Wildan Alkautsar',
     introPrefix: 'Available for ',
     introAnd: 'and ',
-    introSuffix: ' roles in Yogyakarta, Malang, or Remote.',
+    introSuffix: ' roles in Yogyakarta, Indonesia',
     copiedLabel: 'COPIED',
     copyEmailLabel: 'COPY EMAIL',
     nameLabel: 'Name / Organization',
@@ -102,7 +113,7 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
   footer: {
     kicker: 'CLASSIFIEDS & EDITORIAL DESK',
     heading: 'Correspondence Column & Official Links',
-    location: 'MALANG • YOGYAKARTA • REMOTE',
+    location: 'YOGYAKARTA',
     webLabel: '01. WEB PORTAL',
     webDesc:
       'Project publications, analytical writings, and full portfolio archive.',

@@ -113,6 +113,10 @@ export interface ChronicleContent {
     closeLabel: string;
     methodologyHeading: string;
     backToSheet: string;
+    paginationAria: string;
+    previousPage: string;
+    nextPage: string;
+    pageRangeLabel: (start: number, end: number, total: number) => string;
   };
   contact: {
     deskLabel: string;

@@ -1,17 +1,22 @@
 import type { ChronicleContent } from '@/types/chronicle';
 
+const now = new Date()
+const currentMonthYear = now
+  .toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
+  .toUpperCase();
+
 export const CHRONICLE_CONTENT_ID: ChronicleContent = {
   masthead: {
-    editionMeta: 'VOL. XXVI • NO. 12 • MALANG — YOGYAKARTA • DESEMBER 2026',
-    availability: 'TERSEDIA: DATA & MARKETING ANALYST',
+    editionMeta: `VOL. XXVI • NO. 12 • YOGYAKARTA • ${currentMonthYear}`,
+    availability: 'TERSEDIA',
     printTitle: 'Cetak Halaman Portofolio / Simpan sebagai PDF CV',
     printLabel: 'Cetak / CV',
     themeToggleAria: 'Ubah Mode Gelap atau Terang',
     languageToggleAria: 'Pilih Bahasa Tampilan',
     archiveTag: 'ARSIP PORTOFOLIO RESMI',
     subtitleQuote:
-      '“Muchammad Wildan Alkautsar — Data Analyst, Data Scientist & Marketing Analyst”',
-    credentialsTag: 'S.M. & S.KOM. (CAND.)',
+      '“Muchammad Wildan Alkautsar — Data Scientist”',
+    credentialsTag: 'S.M., S.KOM.',
     tagline:
       'JURNAL ANALITIKA DATA, RISET KUANTITATIF & STRATEGI PERTUMBUHAN DIGITAL',
   },
@@ -22,8 +27,8 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
       'Menjembatani Intuisi Bisnis dan Presisi Algoritma di Era Keputusan Berbasis Data',
     deck: 'Perpaduan ketajaman manajerial dan rekayasa komputasi oleh Muchammad Wildan Alkautsar untuk mengubah data mentah menjadi pertumbuhan terukur.',
     bylineAuthor: 'OLEH: MUCHAMMAD WILDAN ALKAUTSAR',
-    bylineLocation: 'MALANG • SIAP RELOKASI KE YOGYAKARTA / REMOTE',
-    dateline: 'MALANG / YOGYAKARTA —',
+    bylineLocation: 'YOGYAKARTA',
+    dateline: 'YOGYAKARTA —',
   },
   diagram: {
     ariaLabel:
@@ -46,7 +51,7 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     ariaLabel: 'Potret Muchammad Wildan Alkautsar',
     plateLabel: 'POTRET REDAKSI',
     placeholderLabel: 'Ruang Potret Persegi (1:1)',
-    roleCaption: 'Data & Marketing Analyst • S.M.',
+    roleCaption: 'Data Scientist',
   },
   skills: {
     heading: 'Bursa Keahlian Teknis',
@@ -70,6 +75,11 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     closeLabel: 'TUTUP',
     methodologyHeading: 'Metodologi & Tahapan Eksekusi',
     backToSheet: 'Kembali ke Lembaran',
+    paginationAria: 'Navigasi halaman arsip proyek',
+    previousPage: 'SEBELUMNYA',
+    nextPage: 'BERIKUTNYA',
+    pageRangeLabel: (start, end, total) =>
+      `MENAMPILKAN ${start}–${end} DARI ${total}`,
   },
   contact: {
     deskLabel: 'MEJA KORESPONDENSI',
@@ -77,7 +87,7 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     heading: 'Hubungi Muchammad Wildan Alkautsar',
     introPrefix: 'Tersedia untuk peluang peran ',
     introAnd: 'dan ',
-    introSuffix: ' di Yogyakarta, Malang, maupun Remote.',
+    introSuffix: ' di Yogyakarta, Indonesia',
     copiedLabel: 'TERSALIN',
     copyEmailLabel: 'SALIN EMAIL',
     nameLabel: 'Nama / Institusi',
@@ -101,7 +111,7 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
   footer: {
     kicker: 'IKLAN BARIS & MEJA REDAKSI',
     heading: 'Kolom Korespondensi & Tautan Resmi',
-    location: 'MALANG • YOGYAKARTA • REMOTE',
+    location: 'YOGYAKARTA',
     webLabel: '01. PORTAL WEB',
     webDesc:
       'Publikasi proyek, tulisan analitik, dan arsip portofolio lengkap.',
