@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ProjectCard } from '@/components/ProjectCard';
 import type { ChronicleContent, Project } from '@/types/chronicle';
 
@@ -18,11 +18,7 @@ export function ProjectArchive({
   onSelectProject,
 }: ProjectArchiveProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [fullPageMinHeight, setFullPageMinHeight] = useState<number | null>(
-    null,
-  );
 
   const totalPages = Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -31,27 +27,8 @@ export function ProjectArchive({
     startIndex,
     startIndex + PROJECTS_PER_PAGE,
   );
-  const isFullPage = visibleProjects.length === PROJECTS_PER_PAGE;
   const rangeStart = projects.length === 0 ? 0 : startIndex + 1;
   const rangeEnd = Math.min(startIndex + PROJECTS_PER_PAGE, projects.length);
-
-  useEffect(() => {
-    const gridEl = gridRef.current;
-    if (!gridEl || !isFullPage) return;
-
-    const updateHeight = () => {
-      const height = Math.ceil(gridEl.getBoundingClientRect().height);
-      if (height > 0) {
-        setFullPageMinHeight(height);
-      }
-    };
-
-    updateHeight();
-
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(gridEl);
-    return () => observer.disconnect();
-  }, [isFullPage, projects]);
 
   const handlePageChange = (page: number) => {
     const nextPage = Math.max(1, Math.min(page, totalPages));
@@ -98,15 +75,7 @@ export function ProjectArchive({
       </div>
 
       {/* 2x2 Broadsheet Cards (4 per page) */}
-      <div
-        ref={gridRef}
-        style={
-          !isFullPage && fullPageMinHeight
-            ? { minHeight: `${fullPageMinHeight}px` }
-            : undefined
-        }
-        className="grid grid-cols-1 content-start gap-6 md:grid-cols-2"
-      >
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {visibleProjects.map((project, index) => (
           <ProjectCard
             key={`${project.id}-${startIndex + index}`}
