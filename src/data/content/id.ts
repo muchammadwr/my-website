@@ -9,8 +9,8 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
   masthead: {
     editionMeta: `VOL. XXVI • NO. 12 • YOGYAKARTA • ${currentMonthYear}`,
     availability: 'TERSEDIA',
-    printTitle: 'Cetak Halaman Portofolio / Simpan sebagai PDF CV',
-    printLabel: 'Cetak / CV',
+    printTitle: 'Buka CV (PDF) di Tab Baru',
+    printLabel: 'CV (PDF)',
     themeToggleAria: 'Ubah Mode Gelap atau Terang',
     languageToggleAria: 'Pilih Bahasa Tampilan',
     archiveTag: 'ARSIP PORTOFOLIO RESMI',
@@ -112,9 +112,9 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     kicker: 'IKLAN BARIS & MEJA REDAKSI',
     heading: 'Kolom Korespondensi & Tautan Resmi',
     location: 'YOGYAKARTA',
-    webLabel: '01. PORTAL WEB',
+    webLabel: '01. BLOG MEDIUM',
     webDesc:
-      'Publikasi proyek, tulisan analitik, dan arsip portofolio lengkap.',
+      'Artikel analitika data, ulasan studi kasus, dan tulisan riset.',
     githubLabel: '02. KODE & NOTEBOOK',
     githubDesc:
       'Repositori Python, kueri SQL, dan aplikasi visualisasi data.',

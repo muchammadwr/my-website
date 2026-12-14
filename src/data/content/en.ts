@@ -10,8 +10,8 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
   masthead: {
     editionMeta: `VOL. XXVI • NO. 12 • YOGYAKARTA • ${currentMonthYear}`,
     availability: 'AVAILABLE',
-    printTitle: 'Print Portfolio Sheet / Save as PDF CV',
-    printLabel: 'Print / CV',
+    printTitle: 'Open CV (PDF) in New Tab',
+    printLabel: 'CV (PDF)',
     themeToggleAria: 'Toggle Dark or Light Mode',
     languageToggleAria: 'Select Display Language',
     archiveTag: 'OFFICIAL PORTFOLIO ARCHIVE',
@@ -114,9 +114,9 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     kicker: 'CLASSIFIEDS & EDITORIAL DESK',
     heading: 'Correspondence Column & Official Links',
     location: 'YOGYAKARTA',
-    webLabel: '01. WEB PORTAL',
+    webLabel: '01. MEDIUM BLOG',
     webDesc:
-      'Project publications, analytical writings, and full portfolio archive.',
+      'Data analytics essays, project walkthroughs, and analytical writings.',
     githubLabel: '02. CODE & NOTEBOOKS',
     githubDesc:
       'Python repositories, SQL queries, and data visualization web apps.',

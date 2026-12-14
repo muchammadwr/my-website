@@ -1,6 +1,6 @@
 import {
+  BookOpenIcon,
   GithubIcon,
-  GlobeIcon,
   LinkedinIcon,
   MailIcon,
 } from '@/components/Icons';
@@ -47,9 +47,9 @@ export function ClassifiedsFooter({
 
       {/* 4-Column Classifieds Directory */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Personal Website */}
+        {/* Medium Blog */}
         <a
-          href="https://wildanhaya.my.id"
+          href="https://medium.com/@muchammadwr"
           target="_blank"
           rel="noopener noreferrer"
           className={`group border p-4 transition-colors ${isDark
@@ -62,10 +62,10 @@ export function ClassifiedsFooter({
               }`}
           >
             <span>{content.webLabel}</span>
-            <GlobeIcon className="h-3.5 w-3.5" />
+            <BookOpenIcon className="h-3.5 w-3.5" />
           </div>
           <div className="font-masthead text-lg font-bold group-hover:underline">
-            wildanhaya.my.id
+            Medium / @muchammadwr
           </div>
           <p
             className={`mt-1 font-editorial text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'
