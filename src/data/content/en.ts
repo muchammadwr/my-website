@@ -16,7 +16,7 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     languageToggleAria: 'Select Display Language',
     archiveTag: 'OFFICIAL PORTFOLIO ARCHIVE',
     subtitleQuote:
-      '“Muchammad Wildan Alkautsar — Data Analyst, Data Scientist & Marketing Analyst”',
+      '“Muchammad Wildan Alkautsar — Data Analyst, Data Scientist & Business Intelligence”',
     credentialsTag: 'B.MGMT. & B.SC. CS',
     tagline:
       'JOURNAL OF DATA ANALYTICS, QUANTITATIVE RESEARCH & DIGITAL GROWTH STRATEGY',
@@ -52,7 +52,7 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     ariaLabel: 'Portrait of Muchammad Wildan Alkautsar',
     plateLabel: 'EDITORIAL PORTRAIT',
     placeholderLabel: 'Square Portrait Frame (1:1)',
-    roleCaption: 'Data Scientist',
+    roleCaption: 'Data Analyst • Data Scientist • BI',
   },
   skills: {
     heading: 'Technical Skills Exchange',
@@ -88,15 +88,15 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     heading: 'Contact Muchammad Wildan Alkautsar',
     introPrefix: 'Available for ',
     introAnd: 'and ',
-    introSuffix: ' roles in Yogyakarta, Indonesia',
+    introSuffix: ' across Marketing, Finance & business domains in Yogyakarta, Indonesia.',
     copiedLabel: 'COPIED',
     copyEmailLabel: 'COPY EMAIL',
     nameLabel: 'Name / Organization',
     namePlaceholder: 'e.g. Recruiting Team / HRD',
     subjectLabel: 'Correspondence Topic',
     subjects: [
-      'Data / Marketing Analyst Career Opportunity',
-      'Data Science & BI Project Collaboration',
+      'Data Role Career Opportunity (DA / DS / BI)',
+      'Data Science, Marketing & Financial Analytics Project',
       'SEO, GEO & Web Analytics Audit',
       'General Correspondence',
     ],

@@ -141,6 +141,53 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
         },
       ],
     },
+    {
+      id: 'indonesian-supermarket-business-analysis',
+      reportNumber: 'REPORT #05',
+      category: 'Data & BI',
+      date: '2026',
+      title: 'Analyzing the Indonesian Supermarket Business (2014–2017)',
+      subtitle:
+        'End-to-end retail transaction cleaning, interactive Looker Studio dashboarding, and profit predictive modeling across Indonesian regions.',
+      summary:
+        'Comprehensive analysis of 2014–2017 Indonesian supermarket transactions combining Google Sheets data cleaning, Looker Studio BI visualization, and Gradient Boosting profit prediction (R² = 0.764).',
+      methodology: [
+        'Data cleaning and transformation in Google Sheets: deduplicating records, imputing missing shipping dates and postal codes, standardizing city names into clean_ columns, and querying aggregates via QUERY().',
+        'Interactive sales and regional performance dashboarding in Looker Studio across yearly trends, regions, cities, product categories, and shipping methods.',
+        'Profit predictive modeling in Orange Data Mining benchmarking Linear Regression (R² = 0.304), Random Forest (R² = 0.678, MAE 331,784.53), and Gradient Boosting (R² = 0.764, RMSE 1,764,919.63).',
+      ],
+      keyMetrics: [
+        { label: 'Sales Growth', value: 'IDR 7.3B → 11B' },
+        { label: 'Best Model', value: 'Gradient Boosting (R² 0.764)' },
+        { label: 'Top Category', value: 'Technology (36.3%)' },
+      ],
+      narrative: [
+        'Analyzing four years of Indonesian supermarket transactions (2014–2017) revealed overall revenue growth from roughly IDR 7.3 billion in 2014 to IDR 11 billion in 2017, peaking in November 2017 at ~IDR 1.8 billion. Central led regional volume (14.8K units / 38.8%), Technology drove the largest sales share (36.3% / ~IDR 12.60 billion), Balikpapan ranked as the top-grossing city (~IDR 4.1 billion), and Standard Class dominated fulfillment (~6,000 orders).',
+        'To uncover profit drivers and forecast earnings, three regression algorithms were evaluated in Orange Data Mining. Gradient Boosting delivered the strongest overall accuracy (lowest RMSE at 1,764,919.63 and highest R² at 0.764), estimating IDR 819.20 million against actual profit of IDR 888.81 million (~7.83% underprediction), while Random Forest achieved the lowest MAE (331,784.53).',
+        'Actionable recommendations include preparing inventory and promotions 2–3 months ahead of the November peak, prioritizing stock and marketing in the Central region and Balikpapan, bundling lower-performing categories with Technology, optimizing Standard Class logistics, and monitoring predicted vs. actual profit continuously.',
+      ],
+      tags: [
+        'Google Sheets',
+        'Looker Studio',
+        'Orange Data Mining',
+        'Gradient Boosting',
+        'Retail Analytics',
+      ],
+      links: [
+        {
+          label: 'Live Project Page',
+          url: 'https://muchammadwr.github.io/analyzing-the-Indonesian-supermarket-business/',
+        },
+        {
+          label: 'Interactive Dashboard',
+          url: 'https://datastudio.google.com/s/mYGcIInQpuA',
+        },
+        {
+          label: 'Presentation Slides',
+          url: 'https://docs.google.com/presentation/d/1ZdFLOXARz3iX8MGLO6Z_EeDkSZvVzQeK-7Gkdu6z7ak/edit?usp=sharing',
+        },
+      ],
+    },
   ],
   id: [
     {
@@ -279,6 +326,53 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
         {
           label: 'Buka File PDF Artikel',
           url: '/documents/myArticle.pdf',
+        },
+      ],
+    },
+    {
+      id: 'indonesian-supermarket-business-analysis',
+      reportNumber: 'LAPORAN #05',
+      category: 'Data & BI',
+      date: '2026',
+      title: 'Analisis Bisnis Supermarket Indonesia & Prediksi Profit (2014–2017)',
+      subtitle:
+        'Pembersihan data transaksi ritel, dasbor interaktif Looker Studio, dan pemodelan prediksi profit lintas wilayah Indonesia.',
+      summary:
+        'Analisis menyeluruh transaksi supermarket Indonesia periode 2014–2017 yang memadukan pembersihan data di Google Sheets, visualisasi BI di Looker Studio, serta prediksi profit dengan Gradient Boosting (R² = 0.764).',
+      methodology: [
+        'Pembersihan dan transformasi data di Google Sheets: menghapus duplikat, melengkapi tanggal pengiriman & kode pos yang kosong, menstandarkan nama kota pada kolom clean_, serta agregasi menggunakan QUERY().',
+        'Perancangan dasbor penjualan interaktif di Looker Studio untuk memantau tren 2014–2017, proporsi wilayah, kontribusi kategori, kota teratas, dan metode pengiriman.',
+        'Pemodelan prediksi profit di Orange Data Mining dengan membandingkan Linear Regression (R² = 0.304), Random Forest (R² = 0.678, MAE terendah 331.784,53), dan Gradient Boosting (R² = 0.764, RMSE terendah 1.764.919,63).',
+      ],
+      keyMetrics: [
+        { label: 'Tren Penjualan', value: 'Rp7,3M → Rp11M' },
+        { label: 'Model Terbaik', value: 'Gradient Boosting (R² 0.764)' },
+        { label: 'Kategori Utama', value: 'Technology (36,3%)' },
+      ],
+      narrative: [
+        'Analisis transaksi supermarket Indonesia selama empat tahun (2014–2017) menunjukkan pertumbuhan penjualan dari sekitar Rp7,3 miliar (2014) menjadi Rp11 miliar (2017), dengan puncak bulanan pada November 2017 (~Rp1,8 miliar). Wilayah Central mencatat volume tertinggi (14,8 ribu unit / 38,8%), kategori Technology menyumbang proporsi terbesar (36,3% / ~Rp12,60 miliar), Balikpapan menjadi kota dengan penjualan tertinggi (~Rp4,1 miliar), dan Standard Class mendominasi pengiriman (~6.000 pesanan).',
+        'Untuk memetakan pendorong laba dan memprediksi profit, tiga model regresi dievaluasi di Orange Data Mining. Gradient Boosting mencatat performa keseluruhan terbaik (RMSE terendah 1.764.919,63 dan R² tertinggi 0.764) dengan estimasi profit Rp819,20 juta terhadap aktual Rp888,81 juta (selisih ~7,83%), sementara Random Forest mencatat MAE terendah sebesar 331.784,53.',
+        'Rekomendasi bisnis meliputi persiapan stok dan kampanye 2–3 bulan sebelum puncak November, prioritas distribusi & promosi di wilayah Central serta Balikpapan, strategi bundling kategori lain dengan Technology, optimasi logistik Standard Class, serta pemantauan rutin profit aktual vs prediksi.',
+      ],
+      tags: [
+        'Google Sheets',
+        'Looker Studio',
+        'Orange Data Mining',
+        'Gradient Boosting',
+        'Retail Analytics',
+      ],
+      links: [
+        {
+          label: 'Halaman Proyek (GitHub Pages)',
+          url: 'https://muchammadwr.github.io/analyzing-the-Indonesian-supermarket-business/',
+        },
+        {
+          label: 'Dasbor Interaktif',
+          url: 'https://datastudio.google.com/s/mYGcIInQpuA',
+        },
+        {
+          label: 'Slide Presentasi',
+          url: 'https://docs.google.com/presentation/d/1ZdFLOXARz3iX8MGLO6Z_EeDkSZvVzQeK-7Gkdu6z7ak/edit?usp=sharing',
         },
       ],
     },
