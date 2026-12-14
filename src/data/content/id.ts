@@ -126,6 +126,6 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     letterTitle: 'Kirim Pesan Langsung',
     letterDesc:
       'Salin email atau kirim formulir diskusi kerja & kolaborasi →',
-    colophon: 'DITERBITKAN DALAM FORMAT BROADSHEET DIGITAL • REACT + TYPESCRIPT',
+    colophon: 'DITERBITKAN DALAM FORMAT BROADSHEET DIGITAL',
   },
 };
