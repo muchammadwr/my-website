@@ -90,7 +90,7 @@ export function HeroSection({
               pursuing a{' '}
               <strong>
                 B.Sc. in Informatics at Universitas Siber Muhammadiyah
-                (SiberMu)
+                (SiberMu, GPA 3.88)
               </strong>{' '}
               to deepen software engineering and algorithmic modeling.
             </p>
@@ -127,7 +127,8 @@ export function HeroSection({
               yang menajamkan naluri bisnis dan riset kuantitatif, sembari
               menempuh studi{' '}
               <strong>
-                S1 Informatika di Universitas Siber Muhammadiyah (SiberMu)
+                S1 Informatika di Universitas Siber Muhammadiyah (SiberMu, IPK
+                3.88)
               </strong>{' '}
               untuk memperdalam rekayasa perangkat lunak dan pemodelan
               algoritmik.

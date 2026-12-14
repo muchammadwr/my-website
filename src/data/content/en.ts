@@ -65,7 +65,7 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     degree1Title: 'Bachelor of Management (S.M.)',
     degree1Meta: 'Universitas Terbuka • GPA 3.22',
     degree2Title: 'B.Sc. in Informatics (Active Student)',
-    degree2Meta: 'Universitas Siber Muhammadiyah (SiberMu)',
+    degree2Meta: 'Universitas Siber Muhammadiyah (SiberMu) • GPA 3.88',
     certBadge: 'ML COMPETENCY CERTIFICATION',
   },
   projects: {

@@ -64,7 +64,7 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     degree1Title: 'Sarjana Manajemen (S.M.)',
     degree1Meta: 'Universitas Terbuka • IPK 3.22',
     degree2Title: 'S1 Informatika (Mahasiswa Aktif)',
-    degree2Meta: 'Universitas Siber Muhammadiyah (SiberMu)',
+    degree2Meta: 'Universitas Siber Muhammadiyah (SiberMu) • IPK 3.88',
     certBadge: 'SERTIFIKASI KOMPETENSI ML',
   },
   projects: {
