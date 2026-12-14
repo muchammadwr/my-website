@@ -78,9 +78,10 @@ export function MastheadHeader({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => window.print()}
+          <a
+            href="/documents/myCV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             title={content.printTitle}
             className={`inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11px] font-medium transition-colors ${isDark
               ? 'border-[#1E293B] bg-[#0E172A] text-slate-200 hover:border-[#60A5FA] hover:text-[#60A5FA]'
@@ -89,7 +90,7 @@ export function MastheadHeader({
           >
             <PrinterIcon className="h-3.5 w-3.5" />
             <span>{content.printLabel}</span>
-          </button>
+          </a>
 
           <button
             type="button"
