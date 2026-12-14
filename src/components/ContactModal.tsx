@@ -124,8 +124,8 @@ export function ContactModal({ isDark, content, onClose }: ContactModalProps) {
         >
           {content.introPrefix}
           <strong>Data Analyst</strong>, <strong>Data Scientist</strong>,{' '}
-          {content.introAnd}
-          <strong>Marketing Analyst</strong>
+          <strong>BI Analyst</strong>, {content.introAnd}
+          <strong>Data Analytics</strong>
           {content.introSuffix}
         </p>
 

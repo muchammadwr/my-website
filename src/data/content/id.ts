@@ -15,7 +15,7 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     languageToggleAria: 'Pilih Bahasa Tampilan',
     archiveTag: 'ARSIP PORTOFOLIO RESMI',
     subtitleQuote:
-      '“Muchammad Wildan Alkautsar — Data Scientist”',
+      '“Muchammad Wildan Alkautsar — Data Analyst, Data Scientist & Business Intelligence”',
     credentialsTag: 'S.M., S.KOM.',
     tagline:
       'JURNAL ANALITIKA DATA, RISET KUANTITATIF & STRATEGI PERTUMBUHAN DIGITAL',
@@ -51,7 +51,7 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     ariaLabel: 'Potret Muchammad Wildan Alkautsar',
     plateLabel: 'POTRET REDAKSI',
     placeholderLabel: 'Ruang Potret Persegi (1:1)',
-    roleCaption: 'Data Scientist',
+    roleCaption: 'Data Analyst • Data Scientist • BI',
   },
   skills: {
     heading: 'Bursa Keahlian Teknis',
@@ -86,16 +86,16 @@ export const CHRONICLE_CONTENT_ID: ChronicleContent = {
     closeLabel: 'TUTUP',
     heading: 'Hubungi Muchammad Wildan Alkautsar',
     introPrefix: 'Tersedia untuk peluang peran ',
-    introAnd: 'dan ',
-    introSuffix: ' di Yogyakarta, Indonesia',
+    introAnd: 'serta ',
+    introSuffix: ' lintas domain Marketing, Keuangan, & Bisnis di Yogyakarta, Indonesia.',
     copiedLabel: 'TERSALIN',
     copyEmailLabel: 'SALIN EMAIL',
     nameLabel: 'Nama / Institusi',
     namePlaceholder: 'Contoh: Tim Rekrutmen / HRD',
     subjectLabel: 'Topik Korespondensi',
     subjects: [
-      'Peluang Karier Data / Marketing Analyst',
-      'Kolaborasi Proyek Data Science & BI',
+      'Peluang Karier Bidang Data (DA / DS / BI)',
+      'Kolaborasi Proyek Data Science, Marketing & Keuangan',
       'Audit SEO, GEO & Web Analytics',
       'Korespondensi Umum',
     ],
