@@ -128,6 +128,6 @@ export const CHRONICLE_CONTENT_EN: ChronicleContent = {
     letterTitle: 'Send Direct Message',
     letterDesc:
       'Copy email or submit an inquiry form for roles & collaboration →',
-    colophon: 'PUBLISHED IN DIGITAL BROADSHEET FORMAT • REACT + TYPESCRIPT',
+    colophon: 'PUBLISHED IN DIGITAL BROADSHEET',
   },
 };
