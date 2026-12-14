@@ -136,8 +136,8 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
           url: 'https://doi.org/10.24815/jr.v8i4.49205',
         },
         {
-          label: 'Journal Portal (Riwayat USK)',
-          url: 'https://jurnal.usk.ac.id/riwayat',
+          label: 'Open Article PDF',
+          url: '/documents/myArticle.pdf',
         },
       ],
     },
@@ -277,8 +277,8 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
           url: 'https://doi.org/10.24815/jr.v8i4.49205',
         },
         {
-          label: 'Portal Jurnal Riwayat (USK)',
-          url: 'https://jurnal.usk.ac.id/riwayat',
+          label: 'Buka File PDF Artikel',
+          url: '/documents/myArticle.pdf',
         },
       ],
     },
