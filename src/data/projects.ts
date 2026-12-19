@@ -188,6 +188,50 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
         },
       ],
     },
+    {
+      id: 'jaya-jaya-maju-hr-attrition',
+      reportNumber: 'REPORT #06',
+      category: 'Research & ML',
+      date: 'JUN 2025',
+      title:
+        'Employee Attrition Analysis & Prediction: Jaya Jaya Maju HR Case Study',
+      subtitle:
+        'End-to-end HR analytics dashboard in Looker Studio and Logistic Regression early-warning pipeline to tackle 16.92% attrition.',
+      summary:
+        'Diagnosed drivers behind Jaya Jaya Maju’s 16.92% employee attrition rate across 1,058 labeled records (1,470 total), delivering an interactive Looker Studio dashboard and a Logistic Regression classifier (85.85% accuracy).',
+      methodology: [
+        'Exploratory data analysis and cleaning of 1,470 employee records (1,058 labeled, 412 missing Attrition values) across demographic, compensation, job role, and satisfaction features.',
+        'Interactive HR business dashboard in Looker Studio monitoring attrition rates by age, department, job level, travel frequency, and work-life satisfaction.',
+        'Trained and serialized a Logistic Regression classification pipeline (attrition_model.pkl) with a standalone prediction.py prototype for individual employee churn scoring.',
+      ],
+      keyMetrics: [
+        { label: 'Attrition Rate', value: '16.92% (Target <10%)' },
+        { label: 'Model Accuracy', value: '85.85% (LogReg)' },
+        { label: 'Leave Precision', value: '0.80 • Recall 0.31' },
+      ],
+      narrative: [
+        'Jaya Jaya Maju, a multinational company with over 1,000 employees, faced an attrition rate of 16.92%—well above the 10% healthy industry benchmark—driving higher recruitment costs and institutional knowledge loss. Analyzing 1,058 labeled records from the 1,470-row HR dataset revealed elevated exits among ages 25–34 (85 exits), the highest exit ratio in ages 18–24 (~41%, 29 of 70), staff-level roles (108 exits), single employees (94 exits), and the Sales department (~20% attrition).',
+        'Non-financial and psychosocial indicators—including work-life balance, job satisfaction, work environment satisfaction, and employee relationship quality—proved strongly linked to retention. Employees reporting Low environment satisfaction and frequent business travel carried notably higher exit risk compared with more satisfied peers.',
+        'To support proactive HR intervention, a Logistic Regression pipeline achieved 85.85% accuracy on the 212-record test set (Stay: F1 0.92; Leave: precision 0.80, recall 0.31, F1 0.44), packaged in prediction.py alongside an interactive Looker Studio dashboard. Recommendations focus on strengthening workplace relationships, career pathways for ages 25–34, digitalized exit interviews, and addressing class imbalance to sharpen recall as an early-warning system.',
+      ],
+      tags: [
+        'Python',
+        'Scikit-Learn',
+        'Logistic Regression',
+        'Looker Studio',
+        'HR Analytics',
+      ],
+      links: [
+        {
+          label: 'GitHub Repository',
+          url: 'https://github.com/muchammadwr/jaya-jaya-maju-company',
+        },
+        {
+          label: 'Looker Studio Dashboard',
+          url: 'https://lookerstudio.google.com/s/rRTDkRgbE40',
+        },
+      ],
+    },
   ],
   id: [
     {
@@ -373,6 +417,50 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
         {
           label: 'Slide Presentasi',
           url: 'https://docs.google.com/presentation/d/1ZdFLOXARz3iX8MGLO6Z_EeDkSZvVzQeK-7Gkdu6z7ak/edit?usp=sharing',
+        },
+      ],
+    },
+    {
+      id: 'jaya-jaya-maju-hr-attrition',
+      reportNumber: 'LAPORAN #06',
+      category: 'Riset & ML',
+      date: 'JUN 2025',
+      title:
+        'Analisis & Prediksi Attrition Karyawan: Studi Kasus HR Jaya Jaya Maju',
+      subtitle:
+        'Dasbor analitika HR interaktif di Looker Studio dan pipeline prediksi Logistic Regression untuk menekan attrition 16,92%.',
+      summary:
+        'Identifikasi faktor pemicu attrition rate 16,92% di Jaya Jaya Maju dari 1.058 data berlabel (total 1.470 karyawan), menghasilkan dasbor interaktif Looker Studio dan model klasifikasi Logistic Regression (akurasi 85,85%).',
+      methodology: [
+        'Eksplorasi dan pembersihan dataset 1.470 karyawan (1.058 berlabel, 412 missing pada kolom Attrition) mencakup faktor demografis, kompensasi, peran kerja, dan kepuasan.',
+        'Perancangan dasbor bisnis HR di Looker Studio untuk memantau tingkat attrition berdasarkan usia, departemen, level jabatan, perjalanan dinas, dan work-life balance.',
+        'Pelatihan serta serialisasi pipeline klasifikasi Logistic Regression (attrition_model.pkl) dilengkapi skrip prototipe prediction.py untuk skor risiko individu.',
+      ],
+      keyMetrics: [
+        { label: 'Attrition Rate', value: '16,92% (Target <10%)' },
+        { label: 'Akurasi Model', value: '85,85% (LogReg)' },
+        { label: 'Presisi Leave', value: '0,80 • Recall 0,31' },
+      ],
+      narrative: [
+        'Jaya Jaya Maju, perusahaan multinasional dengan lebih dari 1.000 karyawan, menghadapi tingkat attrition 16,92%—melampaui ambang sehat industri (<10%)—yang memicu tingginya biaya rekrutmen dan hilangnya institutional knowledge. Analisis terhadap 1.058 data berlabel dari total 1.470 karyawan mengungkap keluarnya paling banyak pada usia 25–34 tahun (85 orang), rasio tertinggi pada usia 18–24 tahun (~41%, 29 dari 70 orang), level Staff (108 orang), status Single (94 orang), dan departemen Sales (~20%).',
+        'Faktor non-finansial dan psikososial seperti work-life balance, kepuasan kerja, kenyamanan lingkungan kerja, serta kualitas hubungan antarpegawai terbukti krusial dalam retensi. Karyawan dengan Environment Satisfaction rendah maupun frekuensi perjalanan dinas tinggi menunjukkan risiko pengunduran diri yang lebih besar.',
+        'Untuk mendukung intervensi HR proaktif, model Logistic Regression meraih akurasi 85,85% pada 212 data uji (Stay: F1 0,92; Leave: presisi 0,80, recall 0,31, F1 0,44), dikemas dalam prediction.py bersama dasbor interaktif Looker Studio. Rekomendasi difokuskan pada penguatan budaya kerja, jalur karier & mentoring usia 25–34 tahun, digitalisasi exit interview, serta penanganan ketidakseimbangan kelas agar recall meningkat sebagai sistem peringatan dini.',
+      ],
+      tags: [
+        'Python',
+        'Scikit-Learn',
+        'Logistic Regression',
+        'Looker Studio',
+        'HR Analytics',
+      ],
+      links: [
+        {
+          label: 'Repositori GitHub',
+          url: 'https://github.com/muchammadwr/jaya-jaya-maju-company',
+        },
+        {
+          label: 'Dasbor Looker Studio',
+          url: 'https://lookerstudio.google.com/s/rRTDkRgbE40',
         },
       ],
     },
