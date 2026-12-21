@@ -232,6 +232,50 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
         },
       ],
     },
+    {
+      id: 'bejoban-lightgbm-demand-forecast',
+      reportNumber: 'REPORT #07',
+      category: 'Research & ML',
+      date: 'DEC 2026',
+      title:
+        'Tire Demand Forecasting & Restock Recommendation: Bejoban Capstone (LightGBM Pooled)',
+      subtitle:
+        'Global quantile regression pipeline (P10/P50/P90) forecasting 12-week tire sales and restock quantities across 666 SKU×branch combinations.',
+      summary:
+        'Built an API-contract-ready LightGBM pooled quantile forecasting pipeline across 333 tire SKUs and 2 branches (BTU & KRG, 34,632 weekly rows), reducing WAPE to 46.4% vs. 49.9% MA-4 baseline with 87.4% interval coverage.',
+      methodology: [
+        'Feature engineering on 34,632 weekly rows (47.6% zero-sales intermittent demand): shifted lag/rolling stats (lag_1, lag_2, roll_mean_4, roll_mean_8), regex-parsed tire dimensions (lebar/profil/ring), and top-8 brand grouping.',
+        'Time-based split (25,974 train / 7,992 test across a 12-week horizon) training 3 pooled LightGBM quantile models (P10, P50, P90) without produk_kode to enable cold-start generalization.',
+        'Built API-contract v1 JSON outputs (POST /v1/prediksi, GET /v1/model), zero-sales fallback by category/ring, and automated Indonesian restock recommendations across 666 SKU×branch pairs.',
+      ],
+      keyMetrics: [
+        { label: 'WAPE (vs Baseline)', value: '46.4% (vs 49.9%)' },
+        { label: '80% Interval Cov.', value: '87.4% (P10–P90)' },
+        { label: 'Scale & Horizon', value: '666 Pairs • 12 Wks' },
+      ],
+      narrative: [
+        'As part of the Bejoban capstone system, this project addresses multi-branch tire inventory planning across two outlets (BTU and KRG) spanning 333 SKUs (666 product×branch pairs). Because 47.6% of weekly records show zero sales (intermittent demand), WAPE was selected over MAPE as the primary metric to prevent division-by-zero distortion.',
+        'Three pooled LightGBM quantile models (P10/P50/P90) achieved a WAPE of 46.38% (vs. 49.87% 4-week moving average baseline, a +3.49 percentage-point improvement), MAE of 0.884, RMSE of 1.694, and 87.4% empirical coverage for the 80% prediction interval. Feature importance confirmed rolling means (roll_mean_8, roll_mean_4) and parsed tire width (lebar) as the top predictive signals.',
+        'The pipeline generates 7,992 weekly forecast rows and 666 restock recommendations aligned with KONTRAK-API-AI.md v1, complete with fallback handling for zero-history and never-sold SKUs. Note: metrics validate pipeline readiness on simulated weekly data disaggregated from a monthly recap and should be retrained once actual weekly POS logs are available.',
+      ],
+      tags: [
+        'Python',
+        'LightGBM',
+        'Quantile Regression',
+        'Time Series Forecasting',
+        'API Contract',
+      ],
+      links: [
+        {
+          label: 'GitHub Repository',
+          url: 'https://github.com/muchammadwr/capstone-project-bejoban',
+        },
+        {
+          label: 'Model Documentation',
+          url: 'https://github.com/muchammadwr/capstone-project-bejoban/tree/main/notebook',
+        },
+      ],
+    },
   ],
   id: [
     {
@@ -461,6 +505,50 @@ export const PROJECTS_BY_LANG: Record<Language, Project[]> = {
         {
           label: 'Dasbor Looker Studio',
           url: 'https://lookerstudio.google.com/s/rRTDkRgbE40',
+        },
+      ],
+    },
+    {
+      id: 'bejoban-lightgbm-demand-forecast',
+      reportNumber: 'LAPORAN #07',
+      category: 'Riset & ML',
+      date: 'DES 2026',
+      title:
+        'Forecasting Permintaan & Rekomendasi Restock Ban: Capstone Bejoban (LightGBM Pooled)',
+      subtitle:
+        'Pipeline regresi kuantil global (P10/P50/P90) untuk memprediksi penjualan ban 12 minggu ke depan dan saran restock pada 666 kombinasi SKU×cabang.',
+      summary:
+        'Membangun pipeline forecasting LightGBM pooled kuantil yang selaras kontrak API untuk 333 SKU ban × 2 cabang (BTU & KRG, 34.632 baris mingguan), menekan WAPE ke 46,4% vs baseline MA-4 49,9% dengan cakupan interval 87,4%.',
+      methodology: [
+        'Feature engineering pada 34.632 baris mingguan (47,6% demand nol/intermittent): lag dan rolling mean ter-shift (lag_1, lag_2, roll_mean_4, roll_mean_8), parsing dimensi ban via regex (lebar/profil/ring), dan pengelompokan top-8 merek.',
+        'Split berbasis waktu (25.974 latih / 7.992 uji pada horizon 12 minggu) untuk melatih 3 model LightGBM kuantil pooled (P10, P50, P90) tanpa fitur produk_kode agar mendukung cold-start.',
+        'Menghasilkan artefak JSON sesuai kontrak API v1 (POST /v1/prediksi, GET /v1/model), mekanisme fallback produk tanpa histori/penjualan, serta rekomendasi restock otomatis untuk 666 pasangan SKU×cabang.',
+      ],
+      keyMetrics: [
+        { label: 'WAPE (vs Baseline)', value: '46,4% (vs 49,9%)' },
+        { label: 'Cakupan Interval 80%', value: '87,4% (P10–P90)' },
+        { label: 'Skala & Horizon', value: '666 Pasang • 12 Mgg' },
+      ],
+      narrative: [
+        'Sebagai bagian dari proyek capstone sistem prediksi stok toko ban Bejoban, pipeline ini mengelola perencanaan inventaris lintas dua cabang (BTU & KRG) dengan 333 SKU (666 kombinasi produk×cabang). Karena 47,6% data mingguan bernilai penjualan nol (intermittent demand), WAPE dipilih sebagai metrik utama agar evaluasi tetap stabil dibanding MAPE.',
+        'Tiga model LightGBM kuantil pooled (P10/P50/P90) mencatat WAPE 46,38% (mengungguli baseline Moving Average 4 minggu sebesar 49,87%, perbaikan +3,49 poin persen), MAE 0,884, RMSE 1,694, dan cakupan empiris 87,4% untuk interval prediksi 80%. Analisis feature importance menempatkan rata-rata bergerak (roll_mean_8, roll_mean_4) dan lebar ban (lebar) sebagai fitur paling berpengaruh.',
+        'Pipeline memproduksi 7.992 baris prediksi mingguan serta 666 rekomendasi restock yang kompatibel dengan KONTRAK-API-AI.md v1, termasuk penanganan fallback untuk SKU baru maupun SKU yang belum pernah terjual. Catatan: seluruh metrik diuji pada data mingguan simulasi (turunan rekap bulanan) untuk validasi pipeline dan perlu dilatih ulang saat data transaksi mingguan asli tersedia.',
+      ],
+      tags: [
+        'Python',
+        'LightGBM',
+        'Quantile Regression',
+        'Time Series Forecasting',
+        'API Contract',
+      ],
+      links: [
+        {
+          label: 'Repositori GitHub',
+          url: 'https://github.com/muchammadwr/capstone-project-bejoban',
+        },
+        {
+          label: 'Dokumentasi Model',
+          url: 'https://github.com/muchammadwr/capstone-project-bejoban/tree/main/notebook',
         },
       ],
     },
